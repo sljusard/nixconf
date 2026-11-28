@@ -8,8 +8,15 @@
     # === NixOS ESSENTIALS === #
     # ======================== #
 
-    boot.loader.systemd-boot.enable = true;
+    # Secure Boot via lanzaboote
+    # Replaces systemd-boot
+    # Keys in /var/lib/sbctl)
+    boot.loader.systemd-boot.enable = lib.mkForce false;
     boot.loader.efi.canTouchEfiVariables = true;
+    boot.lanzaboote = {
+      enable = true;
+      pkiBundle = "/var/lib/sbctl";
+    };
 
     boot.kernelPackages = pkgs.linuxPackages_latest;
 
@@ -99,6 +106,8 @@
       archmagosSSH
       org-backup
       archmagosHardware # Always keep this one!
+
+      inputs.lanzaboote.nixosModules.lanzaboote # Secure Boot
     ];
 
     environment.systemPackages = with pkgs; [
@@ -133,6 +142,7 @@
       gnome-disk-utility
       waypipe
       baobab
+      sbctl # Secure Boot key management
     ];
 
     fonts.packages = [
