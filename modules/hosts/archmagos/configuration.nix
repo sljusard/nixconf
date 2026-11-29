@@ -16,6 +16,7 @@
     boot.lanzaboote = {
       enable = true;
       pkiBundle = "/var/lib/sbctl";
+      configurationLimit = 15;
     };
 
     boot.kernelPackages = pkgs.linuxPackages_latest;
