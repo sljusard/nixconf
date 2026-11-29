@@ -82,6 +82,12 @@
         jellyfin-desktop
         feishin
         inkscape
+        zettlr
+        qbittorrent
+        winbox
+        filezilla
+        inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+        inputs.dvr-patched.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
     };
 
@@ -112,34 +118,21 @@
 
     environment.systemPackages = with pkgs; [
       emacs-pgtk
-      qbittorrent
       exfat
       warehouse
       darktable
       udiskie
-      naps2
       tree-sitter
       gcc
       sqlite
-      pandoc
       wl-clipboard
       dmidecode
-      filezilla
-      winboat
-      waydroid-helper
-      winbox
       fontconfig
-      inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-      inputs.dvr-patched.packages.${pkgs.stdenv.hostPlatform.system}.default
       calibre
       kdePackages.okular
       halloy
-      librewolf
-      firefox
       imv
       mpv
-      exfat
-      gnome-disk-utility
       waypipe
       baobab
       sbctl # Secure Boot key management
