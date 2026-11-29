@@ -14,7 +14,7 @@
         export GIT_SSH_COMMAND="ssh -i ${deployKey} -o IdentitiesOnly=yes"
         if [ -n "$(git -C ${repoPath} status --porcelain)" ]; then
           git -C ${repoPath} add -A
-          git -C ${repoPath} commit -m "auto: backup at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git -C ${repoPath} commit -m "auto: backup at $(date -u +%Y-%m-%dT%H:%M:%SZ) from ${config.networking.hostName}"
         fi
         git -C ${repoPath} push
       '';
