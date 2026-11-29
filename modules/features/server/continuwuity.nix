@@ -31,9 +31,11 @@
       "matrix.econadzor.org".extraConfig = ''
         reverse_proxy 127.0.0.1:6167
       '';
+
      "matrix.econadzor.org:443".extraConfig = ''
         reverse_proxy 127.0.0.1:6167
       '';
+
       "econadzor.org:443".extraConfig = ''
         reverse_proxy /.well-known/matrix* 127.0.0.1:6167
       '';

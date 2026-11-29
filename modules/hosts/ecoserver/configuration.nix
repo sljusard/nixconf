@@ -153,10 +153,6 @@
         reverse_proxy 127.0.0.1:3500
       '';
 
-      "music.sljusard.org".extraConfig = ''
-        reverse_proxy 127.0.0.1:4544
-      '';
-
       "auth.econadzor.org".extraConfig = ''
         reverse_proxy 127.0.0.1:9091
       '';
