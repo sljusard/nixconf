@@ -1,22 +1,9 @@
 { self, inputs, lib, ... }: {
 
-  flake.nixosModules.myFishConfig = { pkgs, config, ... }: let
-    # Each new interactive shell prints one of these at random
-    greetings = [
-      "There is no place like 127.0.0.1"
-      "Welcome to the Emacs bootloader!"
-      "Linux larpmaxxing"
-      "No more ranked for me dawg"
-      "Holy Nix"
-    ];
-  in {
+  flake.nixosModules.myFishConfig = { pkgs, config, ... }: {
     config = {
       configFile.content = ''
-        function fish_greeting
-          set_color ff8700
-          echo (random choice ${lib.escapeShellArgs greetings})
-          set_color normal
-        end
+        set -g fish_greeting
         ${lib.getExe pkgs.zoxide} init fish | source
       '';
       # Hand interactive bash sessions over to fish
