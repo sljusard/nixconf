@@ -22,11 +22,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1791629552,
-        "narHash": "sha256-M6+cTDRZyLu7ve2pDnrUvOvdj1omgi3SPt4FKpIdtA8=",
+        "lastModified": 1796006062,
+        "narHash": "sha256-mmXqu7aQjjR5V5dkh8AJ1JONBTG9FM2xO7SBDhp+cOU=",
         "ref": "refs/heads/main",
-        "rev": "6f6427375adfdf12639e8f43343e2ad27518cfb7",
-        "revCount": 9,
+        "rev": "5226a361944b2bdeae57c2246265b99b1c0b71f1",
+        "revCount": 10,
         "type": "git",
         "url": "https://git.sljusard.com/sljusard/dvr-patched-flake.git"
       },
