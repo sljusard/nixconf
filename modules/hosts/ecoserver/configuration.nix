@@ -100,6 +100,12 @@
     programs.fish.enable = true;
     programs.fish.package = selfpkgs.myEnvironment;
 
+    programs.fish.shellAliases = {
+      rebuild = "sudo nixos-rebuild switch --flake /home/sljusard/nixconf#ecoserver -L";
+      sysconf = "vim /home/sljusard/nixconf/modules/hosts/ecoserver/configuration.nix"; # Edit host-specific configuration
+      update-podman = "podman compose down && podman compose pull && podman compose up -d";
+    };
+
     # ================== #
     # === NETWORKING === #
     # ================== #
