@@ -1,6 +1,9 @@
-{ config, pkgs, lib, ... }: {
+{ inputs, ... }: {
 
   flake.nixosModules.podman = { pkgs, lib, ... }: {
+    imports = [ inputs.quadlet-nix.nixosModules.quadlet ];
+    virtualisation.quadlet.autoUpdate.enable = true;
+
     virtualisation.containers.enable = true;
     virtualisation.podman = {
       enable = true;

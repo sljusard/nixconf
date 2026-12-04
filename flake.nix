@@ -26,6 +26,8 @@
 
     vpsadminos.url = "github:vpsfreecz/vpsadminos";
 
+    quadlet-nix.url = "github:SEIAROTg/quadlet-nix";
+
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
