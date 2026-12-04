@@ -68,6 +68,7 @@
       livekit
       media-server
       wikijs
+      element-web
 
       # Host specific modules
       ecoserverHardware
@@ -146,10 +147,6 @@
 
       "sljussar.de".extraConfig = ''
         reverse_proxy 127.0.0.1:3100
-      '';
-
-      "chat.econadzor.org".extraConfig = ''
-        reverse_proxy 127.0.0.1:6100
       '';
 
       "rw.sljusard.org".extraConfig = ''
