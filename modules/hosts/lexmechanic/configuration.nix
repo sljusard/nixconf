@@ -69,7 +69,7 @@
     users.users.cypher = {
       isNormalUser = true;
       description = "Cypher";
-      extraGroups = [ "input" "networkmanager" "wheel" "gamemode" "podman" "scanner" "lp" "libvirtd" "media" ];
+      extraGroups = [ "input" "networkmanager" "wheel" "gamemode" "podman" "scanner" "lp" "libvirtd" ];
       packages = with pkgs; [
         vlc
         obs-studio
@@ -77,6 +77,10 @@
         anki-bin
         element-desktop
         feishin
+        emacs
+        qbittorrent
+        naps2
+        onlyoffice-desktopeditors
       ];
     };
 
@@ -105,13 +109,10 @@
     ];
 
     environment.systemPackages = with pkgs; [
-      emacs
-      qbittorrent
       exfat
       warehouse
       darktable
       udiskie
-      naps2
       tree-sitter
       gcc
       sqlite
@@ -122,7 +123,7 @@
       waydroid-helper
       fontconfig
       inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-      inputs.dvr-patched.packages.${pkgs.stdenv.hostPlatform.system}.default
+      # inputs.dvr-patched.packages.${pkgs.stdenv.hostPlatform.system}.default
       calibre
       kdePackages.okular
       halloy
@@ -130,7 +131,6 @@
       imv
       mpv
       cifs-utils
-      onlyoffice-desktopeditors
       waypipe
     ];
 
