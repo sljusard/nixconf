@@ -67,6 +67,7 @@
       podman
       livekit
       media-server
+      wikijs
 
       # Host specific modules
       ecoserverHardware
@@ -114,10 +115,6 @@
     services.caddy.virtualHosts = { 
       "budibase.econadzor.org".extraConfig = ''
         reverse_proxy 127.0.0.1:10000
-      '';
-
-      "wiki.econadzor.org".extraConfig = ''
-        reverse_proxy 127.0.0.1:3200
       '';
 
       "stream.econadzor.com".extraConfig = ''
