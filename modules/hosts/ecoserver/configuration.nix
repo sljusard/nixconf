@@ -298,6 +298,8 @@
 
     virtualisation.docker.enable = true;
 
+    programs.lazygit.enable = true;
+
     system.stateVersion = "25.11";
   };
 }
