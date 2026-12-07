@@ -2,6 +2,8 @@
 
   # To set DB password: sudo -u postgres psql -c '\password <role>'
   flake.nixosModules.postgres = { pkgs, lib, ... }: {
+    key = "nixconf#nixosModules.postgres"; # Dedupe when imported by several service modules
+
     services.postgresql = {
       enable = true;
       package = pkgs.postgresql_18; # Major upgrades need a manual pg_upgrade
