@@ -2,7 +2,7 @@
 
   flake.modules.wrapper.myNeovim = { config, wlib, pkgs, lib, ... }: {
     config = {
-      settings.config_directory = ./.;
+      settings.config_directory = ./config;
       settings.aliases = [ 
       	"vim"
 			  "vi"
