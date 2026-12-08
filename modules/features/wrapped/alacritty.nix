@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.myAlacritty = { pkgs, lib, config, ... }: {
+  flake.modules.wrapper.myAlacritty = { pkgs, lib, config, ... }: {
     config = {
       settings = {
         general.live_config_reload = true;
@@ -14,7 +14,7 @@
   perSystem = { pkgs, ... }: {
     packages.myAlacritty = inputs.wrapper-modules.wrappers.alacritty.wrap {
       inherit pkgs;
-      imports = [self.nixosModules.myAlacritty];
+      imports = [self.modules.wrapper.myAlacritty];
     };
   };
 

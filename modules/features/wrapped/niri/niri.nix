@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.myNiri = { pkgs, lib, config, ... }: {
+  flake.modules.wrapper.myNiri = { pkgs, lib, config, ... }: {
     config = {
      prefixVar = [ [ "XCURSOR_PATH" ":" "${config.pkgs.posy-cursors}/share/icons" ] ];
 
@@ -38,7 +38,7 @@
   perSystem = { pkgs, ... }: {
     packages.myNiri = inputs.wrapper-modules.wrappers.niri.wrap {
       inherit pkgs;
-      imports = [self.nixosModules.myNiri];
+      imports = [self.modules.wrapper.myNiri];
     };
   };
 

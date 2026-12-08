@@ -1,6 +1,6 @@
 { self, inputs, lib, ... }: {
 
-  flake.nixosModules.myFishConfig = { pkgs, config, ... }: {
+  flake.modules.wrapper.myFishConfig = { pkgs, config, ... }: {
     config = {
       configFile.content = ''
         set -g fish_greeting
@@ -25,7 +25,7 @@
   perSystem = { pkgs, self', ... }: {
     packages.myFish = inputs.wrapper-modules.wrappers.fish.wrap {
       inherit pkgs;
-      imports = [self.nixosModules.myFishConfig];
+      imports = [self.modules.wrapper.myFishConfig];
       runtimePkgs = with pkgs; [
         zoxide
       ];

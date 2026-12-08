@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.myYazi = { pkgs, lib, config, ... }: let
+  flake.modules.wrapper.myYazi = { pkgs, lib, config, ... }: let
     colemak = [
       "q" "w" "f" "p" "g" "j" "l" "u" "y" ";" "[" "]"
       "a" "r" "s" "t" "d" "h" "n" "e" "i" "o" "'"
@@ -36,7 +36,7 @@
   perSystem = { pkgs, ... }: {
     packages.myYazi = inputs.wrapper-modules.wrappers.yazi.wrap {
       inherit pkgs;
-      imports = [self.nixosModules.myYazi];
+      imports = [self.modules.wrapper.myYazi];
     };
   };
 

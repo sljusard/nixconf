@@ -1,6 +1,6 @@
 { self, inputs, lib, pkgs, ... }: {
 
-  flake.nixosModules.myFoot = { pkgs, config, ... }: {
+  flake.modules.wrapper.myFoot = { pkgs, config, ... }: {
     config = {
       settings = {
         mouse.hide-when-typing = "yes";
@@ -18,7 +18,7 @@
   perSystem = { pkgs, self', config, ... }: {
     packages.myFoot = inputs.wrapper-modules.wrappers.foot.wrap {
       inherit pkgs;
-      imports = [self.nixosModules.myFoot];
+      imports = [self.modules.wrapper.myFoot];
       settings = let
         shellExe = lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.myEnvironment;
       in { main.shell = shellExe; };

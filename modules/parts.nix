@@ -1,18 +1,9 @@
 { inputs, ... }:
 
 {
-#  imports = [
-#    inputs.flake-parts.flakeModules.modules
-#    inputs.wrapper-modules.flakeModules.wrappers
-#  ];
-
-#  options = {
-#    flake = inputs.flake-parts.lib.mkSubmoduleOptions {
-#      wrapperModules = inputs.nixpkgs.lib.mkOption {
-#        default = {};
-#      };
-#    };
-#  };
+  imports = [
+    inputs.flake-parts.flakeModules.modules
+  ];
 
   config = {
     systems = [

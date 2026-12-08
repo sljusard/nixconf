@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.myGit = { pkgs, lib, config, ... }: {
+  flake.modules.wrapper.myGit = { pkgs, lib, config, ... }: {
     config = {
       settings = {
         user.name = "Denis Slyusar";
@@ -13,7 +13,7 @@
   perSystem = { pkgs, ... }: {
     packages.myGit = inputs.wrapper-modules.wrappers.git.wrap {
       inherit pkgs;
-      imports = [self.nixosModules.myGit];
+      imports = [self.modules.wrapper.myGit];
     };
   };
 

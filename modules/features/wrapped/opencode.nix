@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.myOpencode = { pkgs, lib, config, ... }: {
+  flake.modules.wrapper.myOpencode = { pkgs, lib, config, ... }: {
     config = {
       settings = {
         permission = {
@@ -14,7 +14,7 @@
   perSystem = { pkgs, ... }: {
     packages.myOpencode = inputs.wrapper-modules.wrappers.opencode.wrap {
       inherit pkgs;
-      imports = [self.nixosModules.myOpencode];
+      imports = [self.modules.wrapper.myOpencode];
     };
   };
 

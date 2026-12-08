@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.myMango = { pkgs, lib, config, ... }: {
+  flake.modules.wrapper.myMango = { pkgs, lib, config, ... }: {
     config = {
       sourcedFiles = [ ./config.conf ./keybinds.conf ./monitors.conf ./windowrules.conf ];
 
@@ -31,7 +31,7 @@
   perSystem = { pkgs, ... }: {
     packages.myMango = inputs.wrapper-modules.wrappers.mangowc.wrap {
       inherit pkgs;
-      imports = [ self.nixosModules.myMango ];
+      imports = [ self.modules.wrapper.myMango ];
     };
   };
 

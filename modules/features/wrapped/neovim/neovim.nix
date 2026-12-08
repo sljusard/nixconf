@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.myNeovim = { config, wlib, pkgs, lib, ... }: {
+  flake.modules.wrapper.myNeovim = { config, wlib, pkgs, lib, ... }: {
     config = {
       settings.config_directory = ./.;
       settings.aliases = [ 
@@ -28,7 +28,7 @@
     packages.myNeovim = inputs.wrapper-modules.wrappers.neovim.wrap {
       inherit pkgs;
       imports = [
-        self.nixosModules.myNeovim
+        self.modules.wrapper.myNeovim
       ];
     };
   };
