@@ -33,6 +33,11 @@
       };
     };
 
+    systemd.tmpfiles.rules = [
+      "d '${cfg.stateDir}/data/git' 0750 ${cfg.user} ${cfg.group} - -"
+      "z '${cfg.stateDir}/data/git' 0750 ${cfg.user} ${cfg.group} - -"
+    ];
+
     services.postgresqlBackup.databases = [ "forgejo" ];
 
     # Helper package for quick access to admin CLI
