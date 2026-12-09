@@ -109,10 +109,10 @@
       passwords
       ai
       music-toolkit
+      org-backup
 
       # Host-specific modules
       archmagosSSH
-      org-backup
       archmagosHardware # Always keep this one!
 
       inputs.lanzaboote.nixosModules.lanzaboote # Secure Boot
@@ -134,6 +134,7 @@
       kdePackages.okular
       halloy
       imv
+      qview
       mpv
       waypipe
       baobab
@@ -223,7 +224,21 @@
 
     xdg.mime.defaultApplications = {
       "application/pdf" = "okularApplication_pdf.desktop";
-    };
+    } // lib.genAttrs [
+      "image/png"
+      "image/jpeg"
+      "image/gif"
+      "image/webp"
+      "image/bmp"
+      "image/tiff"
+      "image/svg+xml"
+      "image/avif"
+      "image/heif"
+      "image/heic"
+      "image/jxl"
+      "image/x-icon"
+      "image/vnd.microsoft.icon"
+    ] (_: "com.interversehq.qView.desktop");
 
     system.stateVersion = "26.05"; # Do not touch!
   };
