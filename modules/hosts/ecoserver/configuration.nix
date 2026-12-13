@@ -95,7 +95,9 @@
     fileSystems."/mnt/warehouse" = {
       device = "192.168.88.60:/nfs/warehouse";
       fsType = "nfs";
-      options = [ "x-systemd.automount" "noauto" "x-systemd.idle-timeout=60" ];
+      # No idle-timeout: services (SFTPGo, Navidrome, Jellyfin) run in their own mount
+      # namespaces, so the host sees the share as idle and would unmount it under them
+      options = [ "x-systemd.automount" "noauto" ];
     };
 
     # ====================== #

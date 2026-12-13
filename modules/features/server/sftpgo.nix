@@ -30,7 +30,9 @@
     };
 
     systemd.services.sftpgo = {
-      unitConfig.RequiresMountsFor = [ nasMount ];
+      # Soft dependency: a NAS unmount/outage must not stop SFTPGo (Requires= would)
+      wants = [ "mnt-warehouse.mount" ];
+      after = [ "mnt-warehouse.mount" ];
       serviceConfig.UMask = lib.mkForce "0002";
     };
 
