@@ -71,6 +71,7 @@
       wikijs
       element-web
       forgejo
+      sftpgo
 
       # Host specific modules
       ecoserverHardware
