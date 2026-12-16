@@ -1,3 +1,10 @@
+output "PNP(BNQ) BenQ PD2705Q C3R00201019" {
+    mode "2560x1440@59.951"
+    position x=0 y=0
+}
+
 output "ASUSTek COMPUTER INC XG27ACS S4LMTF098260" {
     mode "2560x1440@179.999"
+    position x=2560 y=0
+    focus-at-startup
 }
