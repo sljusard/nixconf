@@ -3,6 +3,7 @@
   # State: /var/lib/forgejo (data/ = old rootless /var/lib/gitea volume, custom/conf = app.ini + secrets)
   # Secrets (auto-generated if missing): /var/lib/forgejo/custom/conf/{secret_key,internal_token,oauth2_jwt_secret,lfs_jwt_secret}
   # Admin CLI: forgejo-admin <args>   (e.g. forgejo-admin admin user list)
+  # Runner token (root-only): /var/lib/forgejo/forgejoToken.key
   flake.nixosModules.forgejo = { config, pkgs, ... }: let
     cfg = config.services.forgejo;
     domain = "git.sljusard.com";
@@ -30,7 +31,29 @@
           SSH_LISTEN_PORT = sshPort;
           BUILTIN_SSH_SERVER_USER = "git";
         };
+        actions.ENABLED = true;
       };
+    };
+
+    virtualisation.docker.enable = true;
+
+    services.forgejo-runner.instances.ecoserver = {
+      enable = true;
+      runtimes.podman = false;
+      settings = {
+        runner = {
+          capacity = 2;
+          labels = [
+            "docker:docker://node:22-bookworm"
+            "ubuntu-latest:docker://node:22-bookworm"
+          ];
+        };
+        server.connections.forgejo = {
+          url = "https://${domain}/";
+          uuid = "cd076f7b-caf7-418c-acb0-31b4667aa337";
+        };
+      };
+      secrets.server.connections.forgejo.token_url = "${cfg.stateDir}/forgejoToken.key";
     };
 
     systemd.tmpfiles.rules = [
