@@ -77,7 +77,7 @@
         anki-bin
         element-desktop
         feishin
-        emacs
+        selfpkgs.myEmacs # Declared in emacs.nix
         qbittorrent
         naps2
         onlyoffice-desktopeditors

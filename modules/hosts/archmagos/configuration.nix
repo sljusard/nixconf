@@ -119,7 +119,7 @@
     ];
 
     environment.systemPackages = with pkgs; [
-      emacs-pgtk
+      selfpkgs.myEmacs # Declared in emacs.nix
       exfat
       warehouse
       darktable
