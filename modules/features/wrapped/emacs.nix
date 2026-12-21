@@ -4,7 +4,12 @@
   flake.modules.wrapper.myEmacs = { pkgs, lib, ... }: {
     config = {
       package = pkgs.emacs-pgtk;
-      emacsPackages = epkgs: [ ]; # natively-built extras (e.g. treesit grammars, vterm)
+
+      # natively-built extras (e.g. treesit grammars, vterm)
+      emacsPackages = epkgs: [
+        pkgs.symbola
+      ];
+
       runtimePkgs = with pkgs; [
         # Doom core
         git
