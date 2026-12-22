@@ -67,7 +67,8 @@
       continuwuity
       podman
       livekit
-      media-server
+      navidrome
+      jellyfin
       wikijs
       element-web
       forgejo

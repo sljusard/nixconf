@@ -1,19 +1,12 @@
 { config, pkgs, lib, ... }: {
 
-  flake.nixosModules.media-server = { pkgs, lib, ... }: {
-
-    users.groups.media = {};
+  flake.nixosModules.navidrome = { pkgs, lib, ... }: {
 
     services.navidrome = {
       enable = true;
       settings.Port = 4544;
       settings.MusicFolder = "/mnt/warehouse/media/music";
       settings.Address = "0.0.0.0";
-    };
-
-    services.jellyfin = {
-      enable = true;
-      group = "media";
     };
 
     services.caddy.virtualHosts = {
