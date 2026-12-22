@@ -225,10 +225,14 @@
               { domain = "pt.econadzor.org"; policy = "one_factor"; }
             ];
           };
-          session.cookies = [{
-            domain = "econadzor.org";
-            authelia_url = "https://auth.econadzor.org";
-          }];
+          session = {
+            inactivity = "8h";
+            expiration = "12h";
+            cookies = [{
+              domain = "econadzor.org";
+              authelia_url = "https://auth.econadzor.org";
+            }];
+          };
           storage.local.path = "/var/lib/authelia-econadzor-org/db.sqlite3";
           notifier.filesystem.filename = "/var/lib/authelia-econadzor-org/notification.txt";
         };
