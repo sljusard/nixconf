@@ -66,6 +66,7 @@
       ssh # Depends on ecoserverSSH
       continuwuity
       podman
+      docker
       livekit
       navidrome
       jellyfin
@@ -287,8 +288,6 @@
 
     programs.git.enable = true;
     programs.git.package = selfpkgs.myGit;
-
-    virtualisation.docker.enable = true;
 
     programs.lazygit.enable = true;
 

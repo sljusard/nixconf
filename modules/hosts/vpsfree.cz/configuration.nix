@@ -7,6 +7,7 @@
       locale
       ssh # Depends on pragueAlphaSSH
       podman
+      docker
 
       # Host specific modules
       inputs.vpsadminos.nixosModules.containerUnstable
@@ -52,7 +53,6 @@
 
     services.pulseaudio.enable = false;
     security.rtkit.enable = true;
-    virtualisation.docker.enable = true;
 
     services.pipewire = {
       enable = false;
