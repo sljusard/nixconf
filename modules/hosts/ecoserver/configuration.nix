@@ -73,7 +73,6 @@
       wikijs
       element-web
       forgejo
-      sftpgo
 
       # Host specific modules
       ecoserverHardware
@@ -146,10 +145,6 @@
 
       "vw.econadzor.org".extraConfig = ''
         reverse_proxy 127.0.0.1:3800
-      '';
-
-      "sljussar.de".extraConfig = ''
-        reverse_proxy 127.0.0.1:3100
       '';
 
       "rw.sljusard.org".extraConfig = ''
