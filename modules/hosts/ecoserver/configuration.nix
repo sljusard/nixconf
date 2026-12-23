@@ -50,7 +50,7 @@
     users.users.sljusard = {
       isNormalUser = true;
       description = "Denis Sliusar";
-      extraGroups = [ "networkmanager" "wheel" "docker" "media" ];
+      extraGroups = [ "networkmanager" "wheel" "media" ];
       packages = with pkgs; [
       ];
     };
