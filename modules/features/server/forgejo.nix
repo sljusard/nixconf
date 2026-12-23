@@ -10,7 +10,7 @@
     httpPort = 3000;
     sshPort = 3022;
   in {
-    imports = [ self.nixosModules.postgres ];
+    imports = [ self.nixosModules.postgres self.nixosModules.docker ];
 
     services.forgejo = {
       enable = true;
@@ -34,8 +34,6 @@
         actions.ENABLED = true;
       };
     };
-
-    virtualisation.docker.enable = true;
 
     services.forgejo-runner.instances.ecoserver = {
       enable = true;
