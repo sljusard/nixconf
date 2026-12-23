@@ -50,7 +50,7 @@
         container.docker_host = "unix:///run/podman/podman.sock";
         server.connections.forgejo = {
           url = "https://${domain}/";
-          uuid = "cd076f7b-caf7-418c-acb0-31b4667aa337";
+          uuid = "6ab3ce4a-a6eb-49f0-9734-1f5923bf8c5d";
         };
       };
       secrets.server.connections.forgejo.token_url = "${cfg.stateDir}/forgejoToken.key";
