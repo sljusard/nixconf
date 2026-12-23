@@ -74,6 +74,7 @@
       element-web
       forgejo
       vaultwarden
+      komodo
 
       # Host specific modules
       ecoserverHardware
