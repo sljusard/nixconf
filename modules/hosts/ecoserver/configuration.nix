@@ -74,7 +74,6 @@
       element-web
       forgejo
       vaultwarden
-      komodo
 
       # Host specific modules
       ecoserverHardware
@@ -147,6 +146,10 @@
 
       "rw.sljusard.org".extraConfig = ''
         reverse_proxy 127.0.0.1:3500
+      '';
+
+      "webmail.econadzor.org".extraConfig = ''
+        reverse_proxy 127.0.0.1:7151
       '';
 
       "auth.econadzor.org".extraConfig = ''
