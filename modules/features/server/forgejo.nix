@@ -10,7 +10,7 @@
     httpPort = 3000;
     sshPort = 3022;
   in {
-    imports = [ self.nixosModules.postgres self.nixosModules.docker ];
+    imports = [ self.nixosModules.postgres self.nixosModules.podman ];
 
     services.forgejo = {
       enable = true;
@@ -37,7 +37,8 @@
 
     services.forgejo-runner.instances.ecoserver = {
       enable = true;
-      runtimes.podman = false;
+      runtimes.podman = true;
+      runtimes.docker = false;
       settings = {
         runner = {
           capacity = 2;
@@ -46,6 +47,7 @@
             "ubuntu-latest:docker://node:22-bookworm"
           ];
         };
+        container.docker_host = "unix:///run/podman/podman.sock";
         server.connections.forgejo = {
           url = "https://${domain}/";
           uuid = "cd076f7b-caf7-418c-acb0-31b4667aa337";
