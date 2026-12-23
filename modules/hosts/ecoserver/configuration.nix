@@ -73,6 +73,7 @@
       wikijs
       element-web
       forgejo
+      vaultwarden
 
       # Host specific modules
       ecoserverHardware
@@ -141,10 +142,6 @@
 
       "inbox.econadzor.org".extraConfig = ''
         reverse_proxy 127.0.0.1:8340
-      '';
-
-      "vw.econadzor.org".extraConfig = ''
-        reverse_proxy 127.0.0.1:3800
       '';
 
       "rw.sljusard.org".extraConfig = ''
