@@ -1,7 +1,7 @@
 { self, inputs, ... }: {
 
   flake.modules.wrapper.myOpencode = { pkgs, lib, config, ... }: let
-    theme = ./opencode/claude-transparent.json;
+    theme = ./claude-transparent.json;
   in {
     config = {
       envDefault.OPENCODE_CLI_CONFIG_CONTENT = builtins.toJSON {
