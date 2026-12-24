@@ -110,6 +110,7 @@
       ai
       music-toolkit
       org-backup
+      syncthing
 
       # Host-specific modules
       archmagosSSH
