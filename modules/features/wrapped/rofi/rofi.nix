@@ -3,7 +3,7 @@
   flake.modules.wrapper.myRofiConfig = { pkgs, config, ... }: {
     config = {
       "config.rasi".path = ./config.rasi;
- #     theme = "/home/cypher/nixconf/modules/features/wrapped/rasi/squared-nord.rasi";
+ #     theme = "/home/sljusard/nixconf/modules/features/wrapped/rasi/squared-nord.rasi";
     };
   };
 

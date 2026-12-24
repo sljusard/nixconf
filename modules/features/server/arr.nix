@@ -7,7 +7,7 @@
       enable = true;
       webuiPort = 8280;
       torrentingPort = 11430;
-      user = "cypher";
+      user = "sljusard";
       group = "media";
     };
 

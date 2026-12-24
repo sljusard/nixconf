@@ -64,9 +64,9 @@
     # === USER SETTINGS === #
     # ===================== #
 
-    users.users.cypher = {
+    users.users.sljusard = {
       isNormalUser = true;
-      description = "Cypher";
+      description = "Denis Slyusar";
       extraGroups = [ "input" "networkmanager" "wheel" "gamemode" "podman" "scanner" "lp" "libvirtd" ];
       packages = with pkgs; [
         vlc
@@ -175,8 +175,8 @@
 
     programs.fish.shellAliases = {
       winboot = "sudo bootctl set-oneshot auto-windows && reboot"; # Reboot into Windows
-      rebuild = "sudo nixos-rebuild switch --flake /home/cypher/nixconf#archmagos -L";
-      sysconf = "vim /home/cypher/nixconf/modules/hosts/archmagos/configuration.nix"; # Edit host-specific configuration
+      rebuild = "sudo nixos-rebuild switch --flake /home/sljusard/nixconf#archmagos -L";
+      sysconf = "vim /home/sljusar/nixconf/modules/hosts/archmagos/configuration.nix"; # Edit host-specific configuration
       niri-displayfix = "niri msg output DP-4 mode 2560x1440@179.999"; # Enable 180 Hz mode for the monitor
     };
 
