@@ -16,6 +16,7 @@
     systemd.services.immich-server = {
       unitConfig.RequiresMountsFor = cfg.mediaLocation;
       serviceConfig.SupplementaryGroups = [ "nas" ];
+      serviceConfig.ReadOnlyPaths = [ "/mnt/warehouse/temp/Photography" ];
     };
 
     services.postgresqlBackup.databases = [ cfg.database.name ];
