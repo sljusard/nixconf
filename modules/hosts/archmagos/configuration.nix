@@ -215,8 +215,6 @@
 
     programs.labwc.enable = false;
 
-    programs.lazygit.enable = true;
-
     services.flatpak.enable = true;
     services.lact.enable = true;
 

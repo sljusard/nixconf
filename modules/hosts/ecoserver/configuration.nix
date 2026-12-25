@@ -62,6 +62,7 @@
     nixpkgs.config.allowUnfree = true;
 
     imports = with self.nixosModules; [
+      git
       locale
       ssh # Depends on ecoserverSSH
       continuwuity
@@ -205,8 +206,6 @@
 
     programs.git.enable = true;
     programs.git.package = selfpkgs.myGit;
-
-    programs.lazygit.enable = true;
 
     system.stateVersion = "25.11";
   };

@@ -1,5 +1,9 @@
 { self, inputs, ... }: {
 
+  flake.nixosModules.git = {
+    programs.lazygit.enable = true;
+  };
+
   flake.modules.wrapper.myGit = { pkgs, lib, config, ... }: {
     config = {
       settings = {
