@@ -7,6 +7,7 @@
       locale
       ssh # Depends on pragueAlphaSSH
       podman
+      firefox-quadlet
       docker
 
       # Host specific modules
