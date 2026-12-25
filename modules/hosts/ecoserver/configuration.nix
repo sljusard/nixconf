@@ -71,6 +71,7 @@
       livekit
       navidrome
       jellyfin
+      immich
       wikijs
       element-web
       forgejo
