@@ -156,6 +156,9 @@
       tunMode.enable = true;
     };
 
+    programs.git.enable = true;
+    programs.git.package = selfpkgs.myGit; # Declared in git.nix
+
     # ========================= #
     # === FILESYSTEM MOUNTS === #
     # ========================= #

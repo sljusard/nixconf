@@ -29,9 +29,6 @@
     programs.fish.enable = true;
     programs.fish.package = selfpkgs.myEnvironment; # Declared in environment.nix
 
-    programs.git.enable = true;
-    programs.git.package = selfpkgs.myGit; # Declared in git.nix
-
     environment.systemPackages = [
       # selfpkgs.myAlacritty
       selfpkgs.myFoot # Declared in foot.nix
