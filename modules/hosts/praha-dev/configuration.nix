@@ -6,6 +6,7 @@
     imports = with self.nixosModules; [
       locale
       ssh-server # Depends on prahadevSSH
+      ssh-client
       podman
       firefox-quadlet
       docker
