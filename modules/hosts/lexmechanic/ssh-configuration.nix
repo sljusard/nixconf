@@ -9,42 +9,56 @@
     ];
 
     programs.ssh = {
-      extraConfig = "
-        AddKeysToAgent yes
+      hosts = {
+        ecoserver = {
+          order = 100;
+          Hostname = "5.53.17.101";
+          Port = 4572;
+          User = "sljusard";
+          SetEnv = "TERM=xterm-256color";
+        };
 
-        Host ecoserver
-          Hostname 5.53.17.101
-          Port 4572
-          User sljusard
-          SetEnv TERM=xterm-256color
+        prague-alpha = {
+          order = 200;
+          Hostname = "37.205.15.215";
+          Port = 4572;
+          User = "sljusard";
+          SetEnv = "TERM=xterm-256color";
+        };
 
-        Host prague-alpha
-          Hostname 37.205.15.215
-          Port 4572
-          User sljusard
-          SetEnv TERM=xterm-256color
+        hetzner-box-1 = {
+          order = 300;
+          Hostname = "u645105.your-storagebox.de";
+          Port = 23;
+          User = "u645105";
+          ProxyJump = "prague-alpha";
+        };
 
-        Host hetzner-box-1
-          Hostname u645105.your-storagebox.de
-          Port 23
-          User u645105
-          ProxyJump prague-alpha
+        archmagos = {
+          order = 400;
+          Hostname = "192.168.88.64";
+          ProxyJump = "ecoserver";
+          Port = 4572;
+          User = "sljusard";
+          SetEnv = "TERM=xterm-256color";
+        };
 
-        Host archmagos
-          Hostname 192.168.88.64
-          ProxyJump ecoserver
-          Port 4572
-          User sljusard
-          SetEnv TERM=xterm-256color
+        archmagos-local = {
+          order = 500;
+          Hostname = "192.168.88.249";
+          Port = 4572;
+          User = "sljusard";
+          SetEnv = "TERM=xterm-256color";
+        };
 
-        Host archmagos-local
-          Hostname 192.168.88.249
-          Port 4572
-          User sljusard
-          SetEnv TERM=xterm-256color
-     ";
-     startAgent = true;
-     agentTimeout = "4h";
+        "*" = {
+          order = 1000;
+          AddKeysToAgent = true;
+        };
+      };
+
+      startAgent = true;
+      agentTimeout = "4h";
     };
     
     services.gnome.gcr-ssh-agent.enable = false;
