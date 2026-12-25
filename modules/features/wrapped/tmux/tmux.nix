@@ -2,6 +2,7 @@
 
   flake.modules.wrapper.myTmux = { pkgs, lib, config, ... }: {
     config = {
+      terminal = "tmux-256color";
       configAfter = builtins.readFile ./tmux.conf;
     };
   };
