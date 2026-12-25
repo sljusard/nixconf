@@ -9,6 +9,7 @@
       podman
       firefox-quadlet
       docker
+      git
 
       # Host specific modules
       inputs.vpsadminos.nixosModules.containerUnstable
