@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.pragueAlphaHardware = { config, lib, pkgs, modulesPath, ... }: {
+  flake.nixosModules.prahadevHardware = { config, lib, pkgs, modulesPath, ... }: {
   imports = [ ];
   
   networking.hostId = "007f0200";

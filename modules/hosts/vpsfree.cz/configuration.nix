@@ -1,11 +1,11 @@
 { self, inputs, ... }: {
   
-  flake.nixosModules.pragueAlphaConfiguration = { pkgs, lib, ... }: let
+  flake.nixosModules.prahadevConfiguration = { pkgs, lib, ... }: let
     selfpkgs = self.packages."${pkgs.stdenv.hostPlatform.system}";
   in {
     imports = with self.nixosModules; [
       locale
-      ssh # Depends on pragueAlphaSSH
+      ssh # Depends on prahadevSSH
       podman
       firefox-quadlet
       docker
@@ -13,8 +13,8 @@
 
       # Host specific modules
       inputs.vpsadminos.nixosModules.containerUnstable
-      pragueAlphaSSH
-      pragueAlphaHardware
+      prahadevSSH
+      prahadevHardware
     ];
 
     boot.loader.systemd-boot.enable = false;
@@ -33,7 +33,7 @@
     nix.gc.options = "--delete-older-than 7d";
     nix.settings.auto-optimise-store = true;
 
-    networking.hostName = "prague-alpha";
+    networking.hostName = "praha-dev";
 
     networking.networkmanager.enable = true;
     # The VPS has no wireless device or /dev/rfkill.
@@ -94,8 +94,8 @@
     programs.fish.package = selfpkgs.myEnvironment;
 
     programs.fish.shellAliases = {
-      rebuild = "sudo nixos-rebuild switch --flake /home/sljusard/nixconf#prague-alpha -L";
-      sysconf = "vim /home/sljusard/nixconf/modules/hosts/prague-alpha/configuration.nix"; # Edit host-specific configuration
+      rebuild = "sudo nixos-rebuild switch --flake /home/sljusard/nixconf#praha-dev -L";
+      sysconf = "vim /home/sljusard/nixconf/modules/hosts/vpsfree.cz/configuration.nix"; # Edit host-specific configuration
     };
 
     # ================== #
