@@ -98,6 +98,7 @@
       keyboard
       locale
       ssh # Depends on lexmechanicSSH
+      ssh-client
       passwords
       ai
       virtualisation

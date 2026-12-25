@@ -106,6 +106,7 @@
       keyboard
       locale
       ssh # Depends on archmagosSSH
+      ssh-client
       passwords
       ai
       music-toolkit

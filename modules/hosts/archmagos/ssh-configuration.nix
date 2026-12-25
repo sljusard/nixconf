@@ -48,18 +48,8 @@
           User = "u645105";
           ProxyJump = "prague-alpha";
         };
-
-        "*" = {
-          order = 1000;
-          AddKeysToAgent = true;
-        };
       };
-
-      startAgent = true;
-      agentTimeout = "4h";
     };
-    
-    services.gnome.gcr-ssh-agent.enable = false;
   };
 
 }

@@ -50,18 +50,8 @@
           User = "sljusard";
           SetEnv = "TERM=xterm-256color";
         };
-
-        "*" = {
-          order = 1000;
-          AddKeysToAgent = true;
-        };
       };
-
-      startAgent = true;
-      agentTimeout = "4h";
     };
-    
-    services.gnome.gcr-ssh-agent.enable = false;
   };
 
 }
