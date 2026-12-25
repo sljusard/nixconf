@@ -18,7 +18,7 @@
           SetEnv = "TERM=xterm-256color";
         };
 
-        prague-alpha = {
+        praha-dev = {
           order = 200;
           Hostname = "37.205.15.215";
           Port = 4572;
@@ -31,7 +31,7 @@
           Hostname = "u645105.your-storagebox.de";
           Port = 23;
           User = "u645105";
-          ProxyJump = "prague-alpha";
+          ProxyJump = "praha-dev";
         };
 
         archmagos = {
