@@ -10,6 +10,8 @@
 
     programs.ssh = {
       extraConfig = "
+        AddKeysToAgent yes
+
         Host ecoserver
           Hostname 5.53.17.101
           Port 4572
@@ -42,6 +44,7 @@
           SetEnv TERM=xterm-256color
      ";
      startAgent = true;
+     agentTimeout = "4h";
     };
     
     services.gnome.gcr-ssh-agent.enable = false;

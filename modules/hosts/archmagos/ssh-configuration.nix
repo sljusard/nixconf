@@ -9,6 +9,8 @@
 
     programs.ssh = {
       extraConfig = "
+        AddKeysToAgent yes
+
         Host ecoserver
           Hostname 192.168.88.63
           Port 4572
@@ -40,6 +42,7 @@
           ProxyJump prague-alpha
      ";
      startAgent = true;
+     agentTimeout = "4h";
     };
     
     services.gnome.gcr-ssh-agent.enable = false;
