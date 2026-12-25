@@ -9,10 +9,11 @@
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
 
-  fileSystems."/" =
-    { device = "tank/ct/29992";
-      fsType = "zfs";
-    };
+  # Do not declare "/": the VPS host mounts it, and activation would try to remount it as ZFS.
+  # fileSystems."/" =
+  #   { device = "tank/ct/29992";
+  #     fsType = "zfs";
+  #   };
 
   swapDevices = [ ];
 
