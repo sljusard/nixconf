@@ -78,11 +78,20 @@
     ];
 
 
+    # ====================== #
+    # === SHELL SETTINGS === #
+    # ====================== #
+
     programs.git.enable = true;
     programs.git.package = selfpkgs.myGit;
 
     programs.fish.enable = true;
     programs.fish.package = selfpkgs.myEnvironment;
+
+    programs.fish.shellAliases = {
+      rebuild = "sudo nixos-rebuild switch --flake /home/sljusard/nixconf#prague-alpha -L";
+      sysconf = "vim /home/sljusard/nixconf/modules/hosts/prague-alpha/configuration.nix"; # Edit host-specific configuration
+    };
 
     # ================== #
     # === NETWORKING === #
