@@ -70,6 +70,7 @@
       description = "Denis Sliusar";
       extraGroups = [ "networkmanager" "wheel" ];
       packages = with pkgs; [
+        claude-code
       ];
     };
 
