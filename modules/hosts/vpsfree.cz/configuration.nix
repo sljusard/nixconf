@@ -35,6 +35,8 @@
     networking.hostName = "prague-alpha";
 
     networking.networkmanager.enable = true;
+    # The VPS has no wireless device or /dev/rfkill.
+    systemd.services.wpa_supplicant.enable = false;
 
     time.timeZone = "Europe/Netherlands";
     services.ntp.enable = true;
