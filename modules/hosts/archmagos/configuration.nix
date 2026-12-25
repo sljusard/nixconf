@@ -105,7 +105,7 @@
       desktop
       keyboard
       locale
-      ssh # Depends on archmagosSSH
+      ssh-server # Depends on archmagosSSH
       ssh-client
       passwords
       ai

@@ -64,7 +64,7 @@
     imports = with self.nixosModules; [
       git
       locale
-      ssh # Depends on ecoserverSSH
+      ssh-server # Depends on ecoserverSSH
       continuwuity
       podman
       docker

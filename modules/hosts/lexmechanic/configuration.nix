@@ -97,7 +97,7 @@
       desktop
       keyboard
       locale
-      ssh # Depends on lexmechanicSSH
+      ssh-server # Depends on lexmechanicSSH
       ssh-client
       passwords
       ai

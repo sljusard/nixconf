@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.ssh = { pkgs, lib, ... }: {
+  flake.nixosModules.ssh-server = { pkgs, lib, ... }: {
     services.openssh = {
       enable = true;
       ports = [ 4572 ];
