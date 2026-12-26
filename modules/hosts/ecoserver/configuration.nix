@@ -69,7 +69,7 @@
       podman
       docker
       livekit
-      netbird
+      tailscale
       navidrome
       jellyfin
       immich
