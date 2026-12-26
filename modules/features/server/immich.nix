@@ -14,6 +14,7 @@
 
     users.groups.nas.gid = 1000;
     systemd.services.immich-server = {
+      environment.TZ = "UTC";
       unitConfig.RequiresMountsFor = cfg.mediaLocation;
       serviceConfig.SupplementaryGroups = [ "nas" ];
       serviceConfig.ReadOnlyPaths = [ "/mnt/warehouse/temp/Photography" ];
