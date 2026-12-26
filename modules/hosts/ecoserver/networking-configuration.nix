@@ -1,7 +1,15 @@
 { self, ... }: {
 
   flake.nixosModules.ecoserverNetworking = { ... }: {
-    imports = [ self.nixosModules.caddy ];
+    imports = with self.nixosModules; [
+      caddy
+      wireguard
+    ];
+
+    networking.wireguard.interfaces.wg0 = {
+      ips = [ "10.77.0.1/24" ];
+      listenPort = 51820;
+    };
 
     services.caddy.virtualHosts = {
       "budibase.econadzor.org".extraConfig = ''
