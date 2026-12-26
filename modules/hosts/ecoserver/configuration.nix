@@ -69,6 +69,7 @@
       podman
       docker
       livekit
+      netbird
       navidrome
       jellyfin
       immich
