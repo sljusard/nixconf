@@ -9,6 +9,14 @@
     networking.wireguard.interfaces.wg0 = {
       ips = [ "10.77.0.1/24" ];
       listenPort = 51820;
+
+      peers = [
+        {
+          name = "archmagos";
+          publicKey = "IOm5SG97Mlq+NArJbz5DVMLhGkiHX0XPsVyXpO/OMhY=";
+          allowedIPs = [ "10.77.0.2/32" ];
+        }
+      ];
     };
 
     services.caddy.virtualHosts = {

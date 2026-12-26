@@ -69,7 +69,6 @@
       podman
       docker
       livekit
-      tailscale
       navidrome
       jellyfin
       immich
