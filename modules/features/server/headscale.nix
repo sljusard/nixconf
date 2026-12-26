@@ -1,17 +1,15 @@
-{ ... }: let
-  domain = "headscale.sljusard.com";
-  url = "https://${domain}";
-in {
+{ ... }: {
   flake.nixosModules.headscale = { config, ... }: let
     cfg = config.services.headscale;
-    stunPort = 3841; # LiveKit and NetBird use 3478 and 3840
+    domain = "headscale.sljusard.com";
+    stunPort = 3841;
   in {
     services.headscale = {
       enable = true;
       address = "127.0.0.1";
       port = 8082;
       settings = {
-        server_url = url;
+        server_url = "https://${domain}";
         dns = {
           base_domain = "tail.sljusard.com";
           override_local_dns = false;
@@ -34,11 +32,4 @@ in {
     '';
   };
 
-  flake.nixosModules.tailscale = { ... }: {
-    services.tailscale = {
-      enable = true;
-      openFirewall = true;
-      extraUpFlags = [ "--login-server=${url}" ];
-    };
-  };
 }
