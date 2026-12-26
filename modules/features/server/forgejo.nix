@@ -32,6 +32,7 @@
           BUILTIN_SSH_SERVER_USER = "git";
         };
         actions.ENABLED = true;
+        service.DISABLE_REGISTRATION = true;
       };
     };
 
