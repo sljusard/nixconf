@@ -1,6 +1,18 @@
 { ... }: {
-  flake.nixosModules.caddy = { ... }: {
-    services.caddy.enable = true;
-    networking.firewall.allowedTCPPorts = [ 80 443 ];
+  flake.nixosModules.caddy = {
+    key = toString ./caddy.nix;
+    config = {
+      services.caddy = {
+        enable = true;
+        globalConfig = ''
+          auto_https disable_redirects
+          cert_issuer acme {
+            disable_http_challenge
+          }
+        '';
+      };
+
+      networking.firewall.allowedTCPPorts = [ 443 ];
+    };
   };
 }
