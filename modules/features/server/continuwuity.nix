@@ -1,6 +1,7 @@
-{ config, pkgs, lib, ... }: {
+{ self, ... }: {
 
   flake.nixosModules.continuwuity = { pkgs, lib, ... }: {
+    imports = [ self.nixosModules.caddy ];
     services.matrix-continuwuity.enable = true;
     services.matrix-continuwuity.settings = {
       global = {

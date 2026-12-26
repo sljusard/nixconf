@@ -5,7 +5,7 @@
   flake.nixosModules.wikijs = { pkgs, lib, ... }: let
     port = 3200;
   in {
-    imports = [ self.nixosModules.postgres self.nixosModules.podman ];
+    imports = with self.nixosModules; [ caddy postgres podman ];
 
     services.postgresql.ensureDatabases = [ "wikijs" ];
     services.postgresql.ensureUsers = [{ name = "wikijs"; ensureDBOwnership = true; }];

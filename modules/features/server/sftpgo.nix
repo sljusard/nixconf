@@ -1,4 +1,4 @@
-{ ... }: {
+{ self, ... }: {
 
   # Admin UI: https://ftp.sljusard.com/web/admin (LAN only)
   flake.nixosModules.sftpgo = { lib, ... }: let
@@ -7,6 +7,8 @@
     sftpPort = 2022;
     nasMount = "/mnt/warehouse";
   in {
+    imports = [ self.nixosModules.caddy ];
+
     users.groups.nas.gid = 1000;
 
     services.sftpgo = {

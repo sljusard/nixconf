@@ -1,10 +1,12 @@
-{ ... }: {
+{ self, ... }: {
   flake.nixosModules.headscale = { config, pkgs, ... }: let
     cfg = config.services.headscale;
     ui = config.services.headplane.settings.server;
     domain = "headscale.sljusard.com";
     stunPort = 4140;
   in {
+    imports = [ self.nixosModules.caddy ];
+
     services.headscale = {
       enable = true;
       address = "127.0.0.1";

@@ -1,7 +1,7 @@
 { self, ... }: {
 
   flake.nixosModules.element-web = { ... }: {
-    imports = [ self.nixosModules.podman ];
+    imports = with self.nixosModules; [ caddy podman ];
 
     virtualisation.quadlet.containers.element-web.containerConfig = {
       image = "docker.io/vectorim/element-web:latest";

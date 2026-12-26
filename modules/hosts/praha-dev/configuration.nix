@@ -4,6 +4,7 @@
     selfpkgs = self.packages."${pkgs.stdenv.hostPlatform.system}";
   in {
     imports = with self.nixosModules; [
+      caddy
       locale
       ssh-server # Depends on prahadevSSH
       ssh-client
@@ -103,8 +104,6 @@
     # === NETWORKING === #
     # ================== #
     
-    services.caddy.enable = true;
-
     services.caddy.virtualHosts."cdn01.sljusard.com".extraConfig = ''
       # Panel
       # handle /bkLk5yLje293gufOSj/* {
@@ -122,7 +121,7 @@
     '';
 
     networking.firewall.enable = true;
-    networking.firewall.allowedTCPPorts = [ 80 443 8080 ];
+    networking.firewall.allowedTCPPorts = [ 8080 ];
     networking.firewall.allowedUDPPorts = [ 59775 ];
     
     networking.hosts = {

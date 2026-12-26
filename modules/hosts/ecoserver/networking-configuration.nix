@@ -1,7 +1,8 @@
-{ ... }: {
+{ self, ... }: {
 
   flake.nixosModules.ecoserverNetworking = { ... }: {
-    services.caddy.enable = true;
+    imports = [ self.nixosModules.caddy ];
+
     services.caddy.virtualHosts = {
       "budibase.econadzor.org".extraConfig = ''
         reverse_proxy 127.0.0.1:10000
@@ -71,7 +72,6 @@
 
     networking.firewall.enable = true;
     networking.firewall.allowedTCPPorts = [
-      80 443 # Caddy
       25 465 587 # SMTP
       143 993 # IMAP
       110 995 # POP3

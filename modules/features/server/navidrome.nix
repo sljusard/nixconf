@@ -1,6 +1,7 @@
-{ config, pkgs, lib, ... }: {
+{ self, ... }: {
 
   flake.nixosModules.navidrome = { pkgs, lib, ... }: {
+    imports = [ self.nixosModules.caddy ];
 
     services.navidrome = {
       enable = true;

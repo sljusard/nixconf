@@ -112,6 +112,7 @@
       music-toolkit
       org-backup
       syncthing
+      tailscale
 
       # Host-specific modules
       archmagosSSH

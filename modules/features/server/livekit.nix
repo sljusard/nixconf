@@ -1,9 +1,11 @@
-{ config, pkgs, lib, ... }: {
+{ self, ... }: {
 
   flake.nixosModules.livekit = { config, pkgs, lib, ... }:
   let
     keyFile = "/etc/livekit/keys.yaml";
   in {
+    imports = [ self.nixosModules.caddy ];
+
     services.livekit = {
       enable = true;
       inherit keyFile;

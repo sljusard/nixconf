@@ -1,4 +1,4 @@
-{ ... }: {
+{ self, ... }: {
 
   # Secrets (root-only): /var/lib/vaultwarden/.env
   # ADMIN_TOKEN=...   (admin UI: https://vw.econadzor.org/admin)
@@ -6,6 +6,8 @@
     domain = "vw.econadzor.org";
     port = 3800;
   in {
+    imports = [ self.nixosModules.caddy ];
+
     services.vaultwarden = {
       enable = true;
       backupDir = "/var/backup/vaultwarden";

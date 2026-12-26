@@ -4,7 +4,7 @@
     cfg = config.services.immich;
     domain = "immich.sljusard.com";
   in {
-    imports = [ self.nixosModules.postgres ];
+    imports = with self.nixosModules; [ caddy postgres ];
 
     services.immich = {
       enable = true;

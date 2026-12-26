@@ -10,7 +10,7 @@
     httpPort = 3000;
     sshPort = 3022;
   in {
-    imports = [ self.nixosModules.postgres self.nixosModules.podman ];
+    imports = with self.nixosModules; [ caddy postgres podman ];
 
     services.forgejo = {
       enable = true;

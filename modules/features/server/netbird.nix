@@ -1,4 +1,4 @@
-{ ... }: {
+{ self, ... }: {
 
   flake.nixosModules.netbird = { config, pkgs, lib, ... }: let
     domain = "netbird.sljusard.com";
@@ -24,6 +24,8 @@
       };
     };
   in {
+    imports = [ self.nixosModules.caddy ];
+
     services.netbird.server.dashboard = {
       enable = true;
       inherit domain;
