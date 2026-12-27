@@ -55,6 +55,7 @@
           default_bind unix/${ingress}/https.sock|0660
           servers {
             protocols h1 h2
+            strict_sni_host
             listener_wrappers {
               proxy_protocol
               tls
