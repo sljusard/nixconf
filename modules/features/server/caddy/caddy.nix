@@ -1,5 +1,5 @@
 { self, ... }: {
-  flake.nixosModules.caddy = { config, lib, pkgs, ... }:
+  flake.nixosModules.caddy = { config, options, lib, pkgs, ... }:
   let
     caddy = config.services.caddy;
     ingress = "/run/caddy-ingress";
@@ -52,6 +52,16 @@
 
       services.caddy = {
         enable = true;
+        # Caddyfile copies default_bind into ACME's TCP-only challenge listener.
+        adapter = null;
+        configFile = pkgs.runCommand "caddy.json" {} ''
+          ${caddy.package}/bin/caddy adapt --adapter caddyfile \
+            --config ${options.services.caddy.configFile.default} |
+            ${pkgs.jq}/bin/jq -e '
+              (.apps.tls.automation.policies[].issuers[] | select(.module == "acme")
+                | .challenges) |= (.bind_host = "127.0.0.1" | .["tls-alpn"].alternate_port = 9443)
+            ' > "$out"
+        '';
         globalConfig = ''
           auto_https disable_redirects
           default_bind unix/${ingress}/https.sock|0660
