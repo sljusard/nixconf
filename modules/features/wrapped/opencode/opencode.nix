@@ -11,6 +11,7 @@
         };
       };
 
+      # Apply custom theme
       runShell = [ ''
         themes="''${XDG_CONFIG_HOME:-$HOME/.config}/opencode/themes"
         target="$themes/claude-transparent.json"
@@ -19,13 +20,18 @@
           ${pkgs.coreutils}/bin/ln -sfnT ${theme} "$target"
         fi
       '' ];
-
-      settings = {
-        permission = {
-          edit = "ask";
-          bash = "ask";
-        };
-      };
+      
+      # Per-action permissions
+      settings.permissions = [
+        { action = "edit"; resource = "*"; effect = "allow"; }
+        { action = "shell"; resource = "*"; effect = "ask"; }
+        { action = "shell"; resource = "git status *"; effect = "allow"; }
+        { action = "shell"; resource = "git diff *"; effect = "allow"; }
+        { action = "shell"; resource = "nix eval *"; effect = "allow"; }
+        { action = "shell"; resource = "nix build *"; effect = "allow"; }
+        { action = "shell"; resource = "nix flake check *"; effect = "allow"; }
+        { action = "external_directory"; resource = "*"; effect = "ask"; }
+      ];
     };
   };
 
