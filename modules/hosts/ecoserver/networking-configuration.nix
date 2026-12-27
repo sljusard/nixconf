@@ -29,6 +29,9 @@
       '';
 
       "mail.econadzor.org".extraConfig = ''
+        @outsideLAN not remote_ip 192.168.88.0/24
+        respond @outsideLAN 403
+
         reverse_proxy https://127.0.0.1:8443 {
           transport http {
             tls_insecure_skip_verify
