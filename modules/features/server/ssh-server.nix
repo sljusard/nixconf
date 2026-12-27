@@ -1,6 +1,8 @@
-{ self, inputs, ... }: {
+{ self, ... }: {
 
-  flake.nixosModules.ssh-server = { pkgs, lib, ... }: {
+  flake.nixosModules.ssh-server = {
+    imports = [ self.nixosModules.fail2ban ];
+
     services.openssh = {
       enable = true;
       ports = [ 4572 ];
@@ -11,16 +13,7 @@
       };
     };
 
-    services.fail2ban = {
-      enable = true;
-      maxretry = 3;
-      bantime = "24h";
-      bantime-increment = {
-        multipliers = "1 2 4 7";
-        maxtime = "168h";
-        overalljails = true;
-      };
-    };
+    services.fail2ban.jails.sshd.settings.maxretry = 3;
 
     services.endlessh = {
       enable = true;
