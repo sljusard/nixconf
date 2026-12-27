@@ -35,42 +35,10 @@
 
       services.haproxy = {
         enable = true;
-        config = ''
-          global
-            chroot ${ingress}
-            log stdout format raw local0
-
-          defaults
-            mode tcp
-            log global
-            timeout connect 5s
-            timeout client 1h
-            timeout server 1h
-
-          frontend https
-            bind :443
-            bind :::443 v6only
-            log-format "src=%ci reason=%[var(sess.reason)] sni=%[var(sess.sni)]"
-
-            tcp-request inspect-delay 5s
-            acl hello req.ssl_hello_type 1
-            acl allowed req.ssl_sni -i -f ${allowedSni}
-            acl plaintext req.payload(0,0) -m reg ^(GET|HEAD|POST|PUT|DELETE|OPTIONS|PATCH|CONNECT|TRACE|PRI)[[:space:]]
-            tcp-request content set-log-level silent if hello allowed
-            tcp-request content accept if hello allowed
-            tcp-request content set-var(sess.sni) req.ssl_sni if hello
-            tcp-request content set-var(sess.reason) str(missing_sni) if hello
-            tcp-request content set-var(sess.reason) str(unknown_sni) if hello { var(sess.sni) -m found }
-            tcp-request content set-var(sess.reason) str(plaintext_http) if plaintext
-            acl invalid var(sess.reason) -m found
-            tcp-request content reject if invalid
-            tcp-request content set-var(sess.reason) str(incomplete_or_unsupported) if WAIT_END
-            tcp-request content reject
-            default_backend caddy
-
-          backend caddy
-            server local /https.sock send-proxy-v2
-        '';
+        config = builtins.replaceStrings
+          [ "@ingress@" "@allowedSni@" ]
+          [ ingress (toString allowedSni) ]
+          (builtins.readFile ./haproxy.cfg);
       };
 
       services.caddy = {
