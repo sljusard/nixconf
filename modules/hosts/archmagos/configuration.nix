@@ -204,7 +204,7 @@
         {
           name = "ecoserver";
           publicKey = "UpDYXryRTWruJ570eMlOdI0yJCZvP78pXy569RUkkWg=";
-          endpoint = "192.168.88.63:51820";
+          endpoint = "192.168.88.63:43950";
           allowedIPs = [ "10.77.0.1/32" ];
         }
       ];

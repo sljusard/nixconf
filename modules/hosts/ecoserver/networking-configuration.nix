@@ -8,7 +8,7 @@
 
     networking.wireguard.interfaces.wg0 = {
       ips = [ "10.77.0.1/24" ];
-      listenPort = 51820;
+      listenPort = 43950;
 
       peers = [
         {
