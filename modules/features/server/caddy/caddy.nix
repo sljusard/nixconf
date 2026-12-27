@@ -24,7 +24,10 @@
         "d ${ingress} 2750 ${caddy.user} ${config.services.haproxy.group} -"
       ];
 
-      systemd.services.haproxy.after = [ "caddy.service" ];
+      systemd.services.haproxy = {
+        after = [ "caddy.service" ];
+        reloadTriggers = [ config.environment.etc."haproxy.cfg".source ];
+      };
 
       services.fail2ban.jails.recidive.settings.ignoreip = ignoreip;
       services.fail2ban.jails.haproxy-sni = {
