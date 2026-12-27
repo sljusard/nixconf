@@ -9,6 +9,11 @@
       lib.toLower (lib.removeSuffix ":443" (lib.removePrefix "https://" name))
     ) names);
     allowedSni = pkgs.writeText "caddy-sni.acl" (lib.concatLines hostnames);
+    # https://www.cloudflare.com/ips-v4/ and https://www.cloudflare.com/ips-v6/
+    cloudflareIPs = lib.splitString "\n" (lib.trim (builtins.readFile ./cloudflare-ips.txt));
+    ignoreip = lib.concatStringsSep " " (
+      [ config.services.fail2ban.jails.DEFAULT.settings.ignoreip ] ++ cloudflareIPs
+    );
   in {
     key = toString ./caddy.nix;
     imports = [ self.nixosModules.fail2ban ];
@@ -19,8 +24,10 @@
         "d ${ingress} 2750 ${caddy.user} ${config.services.haproxy.group} -"
       ];
 
+      services.fail2ban.jails.recidive.settings.ignoreip = ignoreip;
       services.fail2ban.jails.haproxy-sni = {
         settings = {
+          inherit ignoreip;
           port = "443";
           protocol = "tcp";
           maxretry = 1;
