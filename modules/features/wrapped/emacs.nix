@@ -1,9 +1,16 @@
 { self, inputs, ... }: {
 
-  # This wrapper only provides the Emacs build and the external tools Doom modules expect
   flake.modules.wrapper.myEmacs = { pkgs, lib, ... }: {
     config = {
       package = pkgs.emacs-pgtk;
+
+      env.FONTCONFIG_FILE = pkgs.writeText "emacs-fonts.conf" ''
+        <fontconfig>
+          <include>/etc/fonts/fonts.conf</include>
+          <dir>${pkgs.maple-mono.NF}/share/fonts</dir>
+          <dir>${pkgs.literata}/share/fonts</dir>
+        </fontconfig>
+      '';
 
       # natively-built extras (e.g. treesit grammars, vterm)
       emacsPackages = epkgs: [
