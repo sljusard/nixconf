@@ -24,10 +24,6 @@
         reverse_proxy 127.0.0.1:10000
       '';
 
-      "stream.econadzor.com".extraConfig = ''
-        reverse_proxy 127.0.0.1:8085
-      '';
-
       "mail.econadzor.org".extraConfig = ''
         @outsideLAN not remote_ip 192.168.88.0/24
         respond @outsideLAN 403
