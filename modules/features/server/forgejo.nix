@@ -4,7 +4,7 @@
   # Secrets (auto-generated if missing): /var/lib/forgejo/custom/conf/{secret_key,internal_token,oauth2_jwt_secret,lfs_jwt_secret}
   # Admin CLI: forgejo-admin <args>   (e.g. forgejo-admin admin user list)
   # Runner token (root-only): /var/lib/forgejo/forgejoToken.key
-  flake.nixosModules.forgejo = { config, pkgs, ... }: let
+  flake.nixosModules.forgejo = { config, lib, pkgs, ... }: let
     cfg = config.services.forgejo;
     domain = "git.sljusard.com";
     httpPort = 3000;
@@ -63,6 +63,28 @@
     ];
 
     services.postgresqlBackup.databases = [ "forgejo" ];
+
+    systemd.services.postgresqlBackup-forgejo.serviceConfig = let
+      systemctl = "${config.systemd.package}/bin/systemctl";
+      marker = "/run/forgejo-backup-$INVOCATION_ID";
+    in {
+      ExecStartPre = lib.mkBefore [ "+${pkgs.writeShellScript "pause-forgejo" ''
+        set -eu
+        if ${systemctl} is-active --quiet forgejo.service; then
+          umask 077
+          : > "${marker}"
+          ${systemctl} stop forgejo.service
+        fi
+      ''}" ];
+      # ExecStopPost also runs when the dump fails.
+      ExecStopPost = lib.mkAfter [ "+${pkgs.writeShellScript "resume-forgejo" ''
+        set -eu
+        if test -f "${marker}"; then
+          ${systemctl} start forgejo.service
+          ${pkgs.coreutils}/bin/rm "${marker}"
+        fi
+      ''}" ];
+    };
 
     # Helper package for quick access to admin CLI
     environment.systemPackages = [
