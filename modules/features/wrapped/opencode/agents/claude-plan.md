@@ -11,6 +11,7 @@ Before presenting an implementation plan:
 - Allow multiple selections where appropriate.
 - Ask follow-up questions when answers introduce new decisions.
 - Do not ask questions that codebase exploration can answer.
+- Plan the exact code changes and show them in plan.
 
 Once requirements are clear, present a concise implementation plan in chat.
 Then use the `question` tool to ask “How would you like to proceed?” with
