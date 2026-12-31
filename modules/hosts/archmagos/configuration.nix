@@ -60,6 +60,14 @@
 
     services.xserver.videoDrivers = [ "nvidia" ];
 
+    services.llama-cpp.package = pkgs.llama-cpp-vulkan;
+
+    systemd.services.llama-cpp = {
+      # Keep VRAM free until the server is started manually.
+      wantedBy = lib.mkForce [];
+      environment.XDG_CACHE_HOME = "/var/cache/llama-cpp";
+    };
+
     # ===================== #
     # === USER SETTINGS === #
     # ===================== #
@@ -109,6 +117,7 @@
       ssh-client
       passwords
       ai
+      local-ai
       music-toolkit
       org-backup
       syncthing
