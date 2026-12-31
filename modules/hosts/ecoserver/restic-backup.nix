@@ -1,14 +1,12 @@
-{ ... }: {
+{ self, ... }: {
   flake.nixosModules.ecoserverResticBackup = { config, pkgs, ... }: {
-    services.restic.backups.ecoserver = {
+    imports = [ self.nixosModules.restic-backup ];
+
+    backups.resticHome = config.users.users.sljusard.home;
+
+    backups.restic.ecoserver = {
       paths = [ "/var/backup" ];
-      repository = "rest:http://10.77.0.1:3040/ecoserver/";
-      environmentFile = "/home/sljusard/ecoserver-backup.env";
-      initialize = true;
-      timerConfig = {
-        OnCalendar = "*-*-* 04:00:00";
-        Persistent = true;
-      };
+      repositoryName = config.networking.hostName;
     };
 
     systemd.services.restic-to-hetzner = let
