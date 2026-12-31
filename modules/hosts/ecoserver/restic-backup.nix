@@ -12,7 +12,7 @@
     };
 
     systemd.services.restic-to-hetzner = let
-      source = config.services.restic.server.dataDir;
+      source = "/mnt/warehouse/backups/restic/";
     in {
       description = "Replicate Restic repositories to Hetzner Storage Box";
       wants = [ "network-online.target" ];
