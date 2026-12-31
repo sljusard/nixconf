@@ -6,8 +6,8 @@
     config = {
       envDefault.OPENCODE_CLI_CONFIG_CONTENT = builtins.toJSON {
         theme = {
-          name = "claude-transparent";
-          mode = "dark";
+          name = "system";
+          mode = "system";
         };
       };
 
