@@ -24,6 +24,9 @@
           if [[ -s "$file" ]] && pngcheck -q "$file" >/dev/null 2>&1; then
             satty --filename "$file" --output-filename "$output" --copy-command wl-copy --early-exit \
               --fullscreen current-screen --no-window-decoration --initial-tool crop
+            if [[ "$output" -nt "$file" ]]; then
+              wl-copy --type image/png < "$output"
+            fi
             exit 0
           fi
           sleep 0.02
