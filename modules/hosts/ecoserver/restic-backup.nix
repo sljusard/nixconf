@@ -2,8 +2,6 @@
   flake.nixosModules.ecoserverResticBackup = { config, pkgs, ... }: {
     imports = [ self.nixosModules.restic-backup ];
 
-    backups.resticHome = config.users.users.sljusard.home;
-
     backups.restic.ecoserver = {
       paths = [ "/var/backup" ];
       repositoryName = config.networking.hostName;
