@@ -26,6 +26,8 @@
         { action = "edit"; resource = "*"; effect = "allow"; }
         { action = "shell"; resource = "*"; effect = "ask"; }
         { action = "shell"; resource = "git status *"; effect = "allow"; }
+        { action = "shell"; resource = "git push *"; effect = "deny"; }
+        { action = "shell"; resource = "git commit *"; effect = "deny"; }
         { action = "shell"; resource = "git diff *"; effect = "allow"; }
         { action = "shell"; resource = "nix eval *"; effect = "allow"; }
         { action = "shell"; resource = "nix build *"; effect = "allow"; }
