@@ -7,7 +7,7 @@
       settings = let
         rofiExe = lib.getExe self.packages.${config.pkgs.stdenv.hostPlatform.system}.myRofi;
         footExe = lib.getExe self.packages.${config.pkgs.stdenv.hostPlatform.system}.myFoot;
-        screenshotEditExe = lib.getExe self.packages.${config.pkgs.stdenv.hostPlatform.system}.screenshot-edit; # Declared in screenshots.nix
+        screenshotEditExe = lib.getExe self.packages.${config.pkgs.stdenv.hostPlatform.system}.niri-screenshot-edit; # Declared in niri-screenshots.nix
       in {
         xwayland-satellite.path = lib.getExe pkgs.xwayland-satellite;
         spawn-at-startup = [ (lib.getExe self.packages.${config.pkgs.stdenv.hostPlatform.system}.myNoctalia) ];
