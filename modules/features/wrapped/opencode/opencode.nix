@@ -22,6 +22,7 @@
       '' ];
       
       settings.agents."Claude Plan" = {
+        color = "#93E2D8";
         mode = "primary";
         description = "Plan changes with interactive, grouped questions";
         system = builtins.readFile ./agents/claude-plan.md;
