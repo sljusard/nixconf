@@ -6,7 +6,6 @@
   # Runner token (root-only): /var/lib/forgejo/forgejoToken.key
   flake.nixosModules.forgejo = { config, lib, pkgs, ... }: let
     cfg = config.services.forgejo;
-    backupDir = "/var/backup/forgejo";
     domain = "git.sljusard.com";
     httpPort = 3000;
     sshPort = 3022;
@@ -63,46 +62,6 @@
       "z '${cfg.stateDir}/data/git' 0750 ${cfg.user} ${cfg.group} - -"
     ];
 
-    services.postgresqlBackup.databases = [ "forgejo" ];
-
-    backups.restic.forgejo.paths = [
-      "${config.services.postgresqlBackup.location}/forgejo.sql.zstd"
-      "${backupDir}/state.tar"
-    ];
-
-    systemd.services.restic-backups-forgejo.after = [ "postgresqlBackup-forgejo.service" ];
-
-    systemd.services.postgresqlBackup-forgejo.serviceConfig = let
-      systemctl = "${config.systemd.package}/bin/systemctl";
-      marker = "/run/forgejo-backup-$INVOCATION_ID";
-    in {
-      ExecStartPre = lib.mkBefore [ "+${pkgs.writeShellScript "pause-forgejo" ''
-        set -eu
-        if ${systemctl} is-active --quiet forgejo.service; then
-          umask 077
-          : > "${marker}"
-          ${systemctl} stop forgejo.service
-        fi
-      ''}" ];
-      ExecStartPost = [ "+${pkgs.writeShellScript "backup-forgejo" ''
-        set -eu
-        umask 077
-        ${pkgs.coreutils}/bin/install -d -m 0700 ${backupDir}
-        archive=$(${pkgs.coreutils}/bin/mktemp ${backupDir}/.state.tar.XXXXXXXX)
-        trap '${pkgs.coreutils}/bin/rm -f "$archive"' EXIT
-        ${pkgs.gnutar}/bin/tar -cf "$archive" -C ${cfg.stateDir} .
-        ${pkgs.coreutils}/bin/mv -f "$archive" ${backupDir}/state.tar
-      ''}" ];
-      # ExecStopPost also runs when either backup fails.
-      ExecStopPost = lib.mkAfter [ "+${pkgs.writeShellScript "resume-forgejo" ''
-        set -eu
-        if test -f "${marker}"; then
-          ${systemctl} start forgejo.service
-          ${pkgs.coreutils}/bin/rm "${marker}"
-        fi
-      ''}" ];
-    };
-
     # Helper package for quick access to admin CLI
     environment.systemPackages = [
       (pkgs.writeShellScriptBin "forgejo-admin" ''
@@ -116,6 +75,43 @@
     services.caddy.virtualHosts.${domain}.extraConfig = ''
       reverse_proxy 127.0.0.1:${toString httpPort}
     '';
+
+    # ===============
+    # === BACKUPS ===
+    # ===============
+
+    services.postgresqlBackup.databases = [ "forgejo" ];
+
+    # Restic triggers the dump while Forgejo is stopped.
+    systemd.services.postgresqlBackup-forgejo.startAt = lib.mkForce [];
+    backups.restic.forgejo = {
+      schedule = config.services.postgresqlBackup.startAt;
+      paths = [
+        "${config.services.postgresqlBackup.location}/forgejo.sql.zstd"
+        cfg.stateDir
+      ];
+    };
+
+    # Order: Stop Forgejo -> Dump PSQL -> restic snapshot -> Resume Forgejo
+    systemd.services.restic-backups-forgejo = let
+      systemctl = "${config.systemd.package}/bin/systemctl";
+      marker = "$RUNTIME_DIRECTORY/resume-forgejo";
+    in {
+      preStart = lib.mkAfter ''
+        if ${systemctl} is-active --quiet forgejo.service; then
+          : > "${marker}"
+          ${systemctl} stop forgejo.service
+        fi
+        ${systemctl} start postgresqlBackup-forgejo.service
+      '';
+      # postStop also runs if the dump or snapshot fails.
+      postStop = lib.mkBefore ''
+        if test -f "${marker}"; then
+          ${systemctl} start forgejo.service
+        fi
+      '';
+    };
+
   };
 
 }
