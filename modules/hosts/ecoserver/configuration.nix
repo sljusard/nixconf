@@ -75,7 +75,7 @@
       wikijs
       element-web
       forgejo
-      rest-server
+      restic-server
       vaultwarden
 
       # Host specific modules

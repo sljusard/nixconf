@@ -1,5 +1,5 @@
 { self, ... }: {
-  flake.nixosModules.rest-server = { pkgs, ... }: let
+  flake.nixosModules.restic-server = { pkgs, ... }: let
     port = 3040;
   in {
     imports = [ self.nixosModules.wireguard ];
