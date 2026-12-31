@@ -1,7 +1,7 @@
 { self, ... }: {
 
-  flake.nixosModules.continuwuity = { pkgs, lib, ... }: {
-    imports = [ self.nixosModules.caddy ];
+  flake.nixosModules.continuwuity = { config, lib, ... }: {
+    imports = with self.nixosModules; [ caddy restic-backup ];
     services.matrix-continuwuity.enable = true;
     services.matrix-continuwuity.settings = {
       global = {
@@ -48,5 +48,34 @@
       { from = 50300; to = 50400; }
     ];
     networking.firewall.allowedUDPPorts = [ 3478 ];
+
+    # ===============
+    # === BACKUPS ===
+    # ===============
+
+    backups.restic.continuwuity = {
+      # DynamicUser makes /var/lib/continuwuity a symlink, which Restic won't follow.
+      paths = [ "/var/lib/private/continuwuity" ];
+      schedule = "02:00";
+    };
+
+    # Stop Continuwuity before backup and restore after
+    systemd.services.restic-backups-continuwuity = let
+      systemctl = "${config.systemd.package}/bin/systemctl";
+      marker = "$RUNTIME_DIRECTORY/resume-continuwuity";
+    in {
+      preStart = lib.mkAfter ''
+        if ${systemctl} is-active --quiet continuwuity.service; then
+          : > "${marker}"
+          ${systemctl} stop continuwuity.service
+        fi
+      '';
+      postStop = lib.mkBefore ''
+        if test -f "${marker}"; then
+          ${systemctl} start continuwuity.service
+        fi
+      '';
+    };
+
   };
 }
