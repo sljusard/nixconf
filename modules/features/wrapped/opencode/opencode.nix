@@ -21,6 +21,16 @@
         fi
       '' ];
       
+      settings.agents.claude-plan = {
+        mode = "primary";
+        description = "Plan changes with interactive, grouped questions";
+        system = builtins.readFile ./agents/claude-plan.md;
+        permissions = [
+          { action = "edit"; resource = "*"; effect = "deny"; }
+          { action = "subagent"; resource = "*"; effect = "deny"; }
+        ];
+      };
+
       # Per-action permissions
       settings.permissions = [
         { action = "edit"; resource = "*"; effect = "allow"; }
