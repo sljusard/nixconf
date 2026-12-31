@@ -67,6 +67,7 @@
     systemd.services.postgresqlBackup-forgejo.serviceConfig = let
       systemctl = "${config.systemd.package}/bin/systemctl";
       marker = "/run/forgejo-backup-$INVOCATION_ID";
+      backupDir = "/var/backup/forgejo";
     in {
       ExecStartPre = lib.mkBefore [ "+${pkgs.writeShellScript "pause-forgejo" ''
         set -eu
@@ -76,7 +77,16 @@
           ${systemctl} stop forgejo.service
         fi
       ''}" ];
-      # ExecStopPost also runs when the dump fails.
+      ExecStartPost = [ "+${pkgs.writeShellScript "backup-forgejo" ''
+        set -eu
+        umask 077
+        ${pkgs.coreutils}/bin/install -d -m 0700 ${backupDir}
+        archive=$(${pkgs.coreutils}/bin/mktemp ${backupDir}/.state.tar.XXXXXXXX)
+        trap '${pkgs.coreutils}/bin/rm -f "$archive"' EXIT
+        ${pkgs.gnutar}/bin/tar -cf "$archive" -C ${cfg.stateDir} .
+        ${pkgs.coreutils}/bin/mv -f "$archive" ${backupDir}/state.tar
+      ''}" ];
+      # ExecStopPost also runs when either backup fails.
       ExecStopPost = lib.mkAfter [ "+${pkgs.writeShellScript "resume-forgejo" ''
         set -eu
         if test -f "${marker}"; then
