@@ -21,6 +21,26 @@
         fi
       '' ];
       
+      settings.providers.llama-cpp = {
+        name = "Local AI";
+        package = "@opencode/ai/providers/openai-compatible";
+        settings = {
+          baseURL = "http://127.0.0.1:13300/v1";
+          apiKey = "local";
+        };
+        models = lib.mapAttrs (_: name: {
+          inherit name;
+          limit = {
+            context = 16384;
+            output = 4096;
+          };
+        }) {
+          fast = "Qwen3.5 9B";
+          balanced = "Qwen3.6 35B-A3B";
+          powerful = "Qwen3.6 27B";
+        };
+      };
+
       # Per-action permissions
       settings.permissions = [
         { action = "edit"; resource = "*"; effect = "allow"; }
