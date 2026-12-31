@@ -33,7 +33,7 @@
     services.restic.backups.ecoserver = {
       paths = [ "/var/backup" ];
       repository = "rest:http://10.77.0.1:3040/ecoserver/";
-      environmentFile = "/etc/restic/ecoserver.env";
+      environmentFile = "/home/sljusard/ecoserver-backup.env";
       initialize = true;
       timerConfig = {
         OnCalendar = "*-*-* 04:00:00";
@@ -99,6 +99,7 @@
       openssl
       jq
       gawk
+      restic
     ];
 
     # ========================= #
