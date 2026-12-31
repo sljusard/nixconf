@@ -25,6 +25,8 @@
       settings.permissions = [
         { action = "edit"; resource = "*"; effect = "allow"; }
         { action = "shell"; resource = "*"; effect = "ask"; }
+        { action = "shell"; resource = "journalctl *"; effect = "allow"; }
+        { action = "shell"; resource = "ls *"; effect = "allow"; }
         { action = "shell"; resource = "git status *"; effect = "allow"; }
         { action = "shell"; resource = "git push *"; effect = "deny"; }
         { action = "shell"; resource = "git commit *"; effect = "deny"; }
