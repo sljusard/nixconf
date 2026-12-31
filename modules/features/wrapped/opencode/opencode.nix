@@ -21,6 +21,8 @@
         fi
       '' ];
       
+      settings.instructions = [ "${./instructions.md}" ];
+
       settings.providers.llama-cpp = {
         name = "Local AI";
         package = "@opencode/ai/providers/openai-compatible";
