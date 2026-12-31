@@ -60,12 +60,22 @@
 
     services.xserver.videoDrivers = [ "nvidia" ];
 
-    services.llama-cpp.package = pkgs.llama-cpp-vulkan;
+    services.llama-cpp = {
+      package = pkgs.llama-cpp-vulkan;
+      # Leave room for the desktop on the same GPU (MiB).
+      settings.fit-target = 4096;
+    };
 
     systemd.services.llama-cpp = {
       # Keep VRAM free until the server is started manually.
       wantedBy = lib.mkForce [];
       environment.XDG_CACHE_HOME = "/var/cache/llama-cpp";
+      serviceConfig = {
+        CPUQuota = "800%";
+        MemoryHigh = "20G";
+        MemoryMax = "24G";
+        MemorySwapMax = "1G";
+      };
     };
 
     # ===================== #
