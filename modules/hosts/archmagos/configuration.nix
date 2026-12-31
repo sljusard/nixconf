@@ -116,7 +116,6 @@
       music-toolkit
       org-backup
       syncthing
-      tailscale
       wireguard
 
       # Host-specific modules
