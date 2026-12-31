@@ -23,6 +23,10 @@
 
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+    security.sudo.extraConfig = ''
+      Defaults timestamp_timeout=60
+    '';
+
     networking.hostName = "archmagos";
     networking.networkmanager.enable = true;
     networking.wireless.enable = true;
