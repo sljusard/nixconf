@@ -12,7 +12,7 @@
       text = ''
         dir="$HOME/Pictures/Screenshots"
         mkdir -p "$dir"
-        file="$dir/$(date +%Y%m%d%H%M%S%N)-screenshot.png"
+        file="$dir/$(date +%Y%m%d%H%M%S)-screenshot.png"
 
         niri msg action screenshot-screen --path "$file"
 
