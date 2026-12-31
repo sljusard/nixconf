@@ -8,7 +8,7 @@
       enable = true;
       listenAddress = "10.77.0.1:${toString port}";
       appendOnly = true;
-      privateRepos = true;
+      privateRepos = false;
       htpasswd-file = "/var/lib/rest-server/htpasswd";
       dataDir = "/mnt/warehouse/backups/restic";
     };
