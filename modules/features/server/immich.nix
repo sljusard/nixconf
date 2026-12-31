@@ -9,7 +9,13 @@
     services.immich = {
       enable = true;
       host = "0.0.0.0";
-      mediaLocation = "/mnt/warehouse/immich";
+      mediaLocation = "/var/lib/immich";
+    };
+
+    fileSystems."${cfg.mediaLocation}/library" = {
+      device = "/mnt/warehouse/temp/Photography/000-PERSONAL";
+      fsType = "none";
+      options = [ "bind" "noauto" "_netdev" "x-systemd.requires-mounts-for=/mnt/warehouse" ];
     };
 
     networking.firewall.extraCommands = ''
@@ -20,7 +26,7 @@
     users.groups.nas.gid = 1000;
     systemd.services.immich-server = {
       environment.TZ = "UTC";
-      unitConfig.RequiresMountsFor = cfg.mediaLocation;
+      unitConfig.RequiresMountsFor = "${cfg.mediaLocation}/library";
       serviceConfig.SupplementaryGroups = [ "nas" ];
       serviceConfig.ReadOnlyPaths = [ "/mnt/warehouse/temp/Photography" ];
     };
