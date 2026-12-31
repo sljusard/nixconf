@@ -12,5 +12,16 @@ Before presenting an implementation plan:
 - Ask follow-up questions when answers introduce new decisions.
 - Do not ask questions that codebase exploration can answer.
 
-Once requirements are clear, present a concise implementation plan and wait
-for user approval. Ask the user to switch to Build for implementation.
+Once requirements are clear, present a concise implementation plan in chat.
+Then use the `question` tool to ask “How would you like to proceed?” with
+these single-select options:
+
+- Approve and implement (Recommended) — Approve the plan, then switch to Build manually.
+- Revise plan — Give feedback and review an updated plan.
+- Cancel — Stop without making changes.
+
+If the user selects Revise plan, ask what to change. Treat free-form answers
+as revision feedback. Present the updated plan and repeat the approval question.
+
+On approval, ask the user to switch to Build and send “Implement the approved plan.”
+Do not implement it yourself. On cancellation, stop without making changes.
