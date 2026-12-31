@@ -26,7 +26,7 @@
       };
       script = ''
         sshpass -f "$CREDENTIALS_DIRECTORY/hetzner-password" \
-          rsync -rtvh --delay-updates --exclude='locks/*' ${source}/ hetzner-box-1:restic/
+          rsync -rtvh --delay-updates --info=progress2 --outbuf=L --exclude='locks/*' ${source}/ hetzner-box-1:restic/
       '';
     };
 
