@@ -80,14 +80,14 @@
     # === BACKUPS ===
     # ===============
 
-    services.postgresqlBackup.databases = [ "forgejo" ];
+    services.postgresqlBackup.databases = [ cfg.database.name ];
 
     # Restic triggers the dump while Forgejo is stopped.
     systemd.services.postgresqlBackup-forgejo.startAt = lib.mkForce [];
     backups.restic.forgejo = {
       schedule = config.services.postgresqlBackup.startAt;
       paths = [
-        "${config.services.postgresqlBackup.location}/forgejo.sql.zstd"
+        "${config.services.postgresqlBackup.location}/${cfg.database.name}.sql.zstd"
         cfg.stateDir
       ];
     };
