@@ -6,11 +6,12 @@
   # Runner token (root-only): /var/lib/forgejo/forgejoToken.key
   flake.nixosModules.forgejo = { config, lib, pkgs, ... }: let
     cfg = config.services.forgejo;
+    backupDir = "/var/backup/forgejo";
     domain = "git.sljusard.com";
     httpPort = 3000;
     sshPort = 3022;
   in {
-    imports = with self.nixosModules; [ caddy postgres podman ];
+    imports = with self.nixosModules; [ caddy postgres podman restic-backup ];
 
     services.forgejo = {
       enable = true;
@@ -64,10 +65,16 @@
 
     services.postgresqlBackup.databases = [ "forgejo" ];
 
+    backups.restic.forgejo.paths = [
+      "${config.services.postgresqlBackup.location}/forgejo.sql.zstd"
+      "${backupDir}/state.tar"
+    ];
+
+    systemd.services.restic-backups-forgejo.after = [ "postgresqlBackup-forgejo.service" ];
+
     systemd.services.postgresqlBackup-forgejo.serviceConfig = let
       systemctl = "${config.systemd.package}/bin/systemctl";
       marker = "/run/forgejo-backup-$INVOCATION_ID";
-      backupDir = "/var/backup/forgejo";
     in {
       ExecStartPre = lib.mkBefore [ "+${pkgs.writeShellScript "pause-forgejo" ''
         set -eu

@@ -9,7 +9,7 @@
       package = pkgs.postgresql_18; # Major upgrades need a manual pg_upgrade
     };
 
-    # Dumps are in /var/backup/postgresql/<db>.sql.zst (+ .prev)
+    # Dumps are in /var/backup/postgresql/<db>.sql.zstd (+ .prev)
     services.postgresqlBackup = {
       enable = true;
       compression = "zstd";
