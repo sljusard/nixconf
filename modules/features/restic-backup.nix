@@ -2,6 +2,7 @@
   flake.nixosModules.restic-backup = { config, lib, ... }: let
     host = config.networking.hostName;
     home = config.backups.resticHome;
+    address = "rest:http://10.77.0.1:3040";
   in {
     key = "nixconf#nixosModules.restic-backup";
 
@@ -39,7 +40,7 @@
 
     config.services.restic.backups = lib.mapAttrs (_: job: {
       inherit (job) paths environmentFile;
-      repository = "rest:http://10.77.0.1:3040/${job.repositoryName}/";
+      repository = "${address}/${job.repositoryName}/";
       initialize = true;
       timerConfig = {
         OnCalendar = job.schedule;
