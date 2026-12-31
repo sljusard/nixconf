@@ -3,6 +3,8 @@
   flake.nixosModules.wireguard = { config, lib, pkgs, ... }: let
     cfg = config.networking.wireguard.interfaces.wg0;
   in {
+    key = "nixconf#nixosModules.wireguard";
+
     environment.systemPackages = [ pkgs.wireguard-tools ];
 
     networking.wireguard.interfaces.wg0 = {
