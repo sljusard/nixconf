@@ -21,7 +21,7 @@
         fi
       '' ];
       
-      settings.agents.claude-plan = {
+      settings.agents."Claude Plan" = {
         mode = "primary";
         description = "Plan changes with interactive, grouped questions";
         system = builtins.readFile ./agents/claude-plan.md;
