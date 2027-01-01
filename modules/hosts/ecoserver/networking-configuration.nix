@@ -1,13 +1,16 @@
 { self, ... }: {
 
-  flake.nixosModules.ecoserverNetworking = { ... }: {
+  flake.nixosModules.ecoserverNetworking = { config, ... }: let
+    grafana = config.services.grafana.settings.server;
+    wgAddress = "10.77.0.1";
+  in {
     imports = with self.nixosModules; [
       caddy
       wireguard
     ];
 
     networking.wireguard.interfaces.wg0 = {
-      ips = [ "10.77.0.1/24" ];
+      ips = [ "${wgAddress}/24" ];
       listenPort = 43950;
 
       peers = [
@@ -17,6 +20,22 @@
           allowedIPs = [ "10.77.0.2/32" ];
         }
       ];
+    };
+
+    # Grafana can only bind one address, so forward WireGuard connections to localhost.
+    networking.firewall.interfaces.wg0.allowedTCPPorts = [ grafana.http_port ];
+    systemd.sockets.grafana-wg = {
+      wantedBy = [ "sockets.target" ];
+      listenStreams = [ "${wgAddress}:${toString grafana.http_port}" ];
+      socketConfig.FreeBind = true;
+    };
+    systemd.services.grafana-wg = {
+      requires = [ "grafana.service" ];
+      after = [ "grafana.service" ];
+      serviceConfig = {
+        DynamicUser = true;
+        ExecStart = "${config.systemd.package}/lib/systemd/systemd-socket-proxyd ${grafana.http_addr}:${toString grafana.http_port}";
+      };
     };
 
     services.caddy.virtualHosts = {
