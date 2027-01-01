@@ -4,10 +4,16 @@
     configFile = (pkgs.formats.toml {}).generate "voxtype.toml" {
       hotkey.enabled = false;
       whisper = {
-        model = "large-v3-turbo";
+        model = "large-v3";
         language = [ "en" "ru" ];
         translate = false;
         on_demand_loading = true;
+        initial_prompt = ''
+          NixOS, nixpkgs, Niri, Noctalia, Voxtype, OpenCode,
+          LazyGit, systemd, PipeWire, Wayland, NVIDIA,
+          Forgejo, Grafana, Prometheus, WireGuard,
+          archmagos, lexmechanic, ecoserver.
+        '';
       };
       audio.pause_media = true;
       audio.external_trigger_silence_timeout_secs = 4.0;
