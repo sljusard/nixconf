@@ -79,6 +79,7 @@
       vaultwarden
       firefox-syncserver
       node-exporter
+      prometheus
 
       # Host specific modules
       ecoserverHardware
