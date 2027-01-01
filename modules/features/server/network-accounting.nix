@@ -1,7 +1,8 @@
 { ... }: {
 
   flake.nixosModules.network-accounting = { config, lib, ... }: let
-    directory = "network-accounting";
+    node = config.services.prometheus.exporters.node;
+    directory = "node-exporter-textfiles";
     systemctl = "${config.systemd.package}/bin/systemctl";
 
     # Inspecting the collector's own serviceConfig would recurse into its script.
@@ -22,10 +23,13 @@
       description = "Export systemd network counters to Node Exporter";
       serviceConfig = {
         Type = "oneshot";
-        DynamicUser = true;
+        # DynamicUser would hide the preserved directory under /run/private.
+        User = node.user;
+        Group = node.group;
         RuntimeDirectory = directory;
+        RuntimeDirectoryMode = "0700";
         RuntimeDirectoryPreserve = "yes";
-        UMask = "0022";
+        UMask = "0077";
       };
 
       script = ''
