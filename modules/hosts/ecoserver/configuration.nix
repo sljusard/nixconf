@@ -77,6 +77,7 @@
       forgejo
       restic-server
       vaultwarden
+      firefox-syncserver
 
       # Host specific modules
       ecoserverHardware
