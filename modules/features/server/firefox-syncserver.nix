@@ -2,7 +2,7 @@
 
   flake.nixosModules.firefox-syncserver = { config, ... }: let
     cfg = config.services.firefox-syncserver;
-    domain = "sync.sljusard.com";
+    domain = "ffsync.sljusard.org";
   in {
     imports = with self.nixosModules; [ caddy postgres ];
 
