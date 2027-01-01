@@ -80,6 +80,7 @@
       firefox-syncserver
       node-exporter
       prometheus
+      grafana
 
       # Host specific modules
       ecoserverHardware
@@ -163,25 +164,6 @@
           storage.local.path = "/var/lib/authelia-econadzor-org/db.sqlite3";
           notifier.filesystem.filename = "/var/lib/authelia-econadzor-org/notification.txt";
         };
-      };
-    };
-
-    # ====================== #
-    # === [TEST] GRAFANA === #
-    # ====================== #
-    
-    services.grafana = {
-      enable = true;
-      settings = {
-        server = {
-          http_addr = "127.0.0.1";
-          http_port = 3030;
-          enforce_domain = false;
-          enable_gzip = true;
-          domain = "grafana.sljusard.com";
-        };
-        analytics.reporting_enabled = false;
-        security.secret_key = "SW2YcwTIb9zpOOhoPsMm"; # Temp key, test purposes only
       };
     };
 
