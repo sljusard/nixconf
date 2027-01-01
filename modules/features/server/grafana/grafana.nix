@@ -30,6 +30,14 @@
 
       provision = {
         enable = true;
+
+        # Node Exporter Full: https://grafana.com/api/dashboards/1860/revisions/46/download
+        dashboards.settings.providers = [{
+          name = "NixOS";
+          type = "file";
+          options.path = "${./dashboards}";
+        }];
+
         datasources.settings.datasources = [{
           name = "Prometheus";
           uid = "prometheus";
