@@ -3,7 +3,7 @@
   flake.nixosModules.desktop = { config, pkgs, lib, ... }: let
     selfpkgs = self.packages."${pkgs.stdenv.hostPlatform.system}";
   in {
-    imports = [ self.nixosModules.git ];
+    imports = with self.nixosModules; [ git voxtype ];
 
     programs.niri.enable = true;
     programs.niri.package = selfpkgs.myNiri; # Declared in niri/niri.nix

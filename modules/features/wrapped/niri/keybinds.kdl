@@ -2,6 +2,8 @@
 // With Kanata, Mod+<letter> always hits the physical QWERTY key (see keyboard.nix)
 
 binds {
+    Mod+Shift+V repeat=false { spawn "voxtype" "record" "toggle"; }
+
     // ===== Focus =====
     Mod+H { focus-column-or-monitor-left; }
     Mod+J { focus-window-or-workspace-down; }
