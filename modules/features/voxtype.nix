@@ -10,6 +10,7 @@
         on_demand_loading = true;
       };
       audio.pause_media = true;
+      audio.external_trigger_silence_timeout_secs = 4.0;
       audio.feedback = {
         enabled = true;
         theme = "subtle";
