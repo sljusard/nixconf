@@ -115,11 +115,11 @@
       ai
       music-toolkit
       org-backup
-      syncthing
       wireguard
 
       # Host-specific modules
       archmagosSSH
+      archmagosSyncthing
       archmagosHardware # Always keep this one!
 
       inputs.lanzaboote.nixosModules.lanzaboote # Secure Boot

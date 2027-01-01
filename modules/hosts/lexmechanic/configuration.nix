@@ -106,6 +106,7 @@
 
       # Host-specific modules
       lexmechanicSSH
+      lexmechanicSyncthing
       org-backup
       lexmechanicHardware # Always keep this one!
     ];

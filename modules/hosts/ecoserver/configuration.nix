@@ -83,6 +83,7 @@
       ecoserverHardware
       ecoserverResticBackup
       ecoserverSSH
+      ecoserverSyncthing
       ecoserverNetworking
     ];
 
