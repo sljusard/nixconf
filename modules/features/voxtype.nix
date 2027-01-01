@@ -9,6 +9,7 @@
         translate = false;
         on_demand_loading = true;
       };
+      audio.pause_media = true;
       audio.feedback = {
         enabled = true;
         theme = "subtle";
