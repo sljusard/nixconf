@@ -5,7 +5,8 @@
       hotkey.enabled = false;
       whisper = {
         model = "large-v3-turbo";
-        language = "en";
+        language = [ "en" "ru" ];
+        translate = false;
         on_demand_loading = true;
       };
       audio.feedback = {
