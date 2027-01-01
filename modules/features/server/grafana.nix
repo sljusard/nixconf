@@ -1,8 +1,9 @@
 { ... }: {
 
-  flake.nixosModules.grafana = { config, ... }: let
+  flake.nixosModules.grafana = { config, lib, pkgs, ... }: let
     cfg = config.services.grafana;
     prometheus = config.services.prometheus;
+    secretKey = "${cfg.dataDir}/secret_key";
   in {
     services.grafana = {
       enable = true;
@@ -14,7 +15,7 @@
           enable_gzip = true;
         };
 
-        security.secret_key = "$__file{${cfg.dataDir}/secret_key}";
+        security.secret_key = "$__file{${secretKey}}";
         users.allow_sign_up = false;
         "auth.anonymous".enabled = false;
 
@@ -41,6 +42,15 @@
         }];
       };
     };
+
+    systemd.services.grafana.preStart = lib.mkAfter ''
+      key=${lib.escapeShellArg secretKey}
+      if [ ! -e "$key" ]; then
+        umask 077
+        ${pkgs.openssl}/bin/openssl rand -hex 32 > "$key.tmp"
+        mv "$key.tmp" "$key"
+      fi
+    '';
   };
 
 }
