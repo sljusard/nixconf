@@ -6,6 +6,7 @@
       whisper = {
         model = "large-v3-turbo";
         language = "en";
+        on_demand_loading = true;
       };
       audio.feedback = {
         enabled = true;
