@@ -16,7 +16,7 @@
       overrideFolders = false;
 
       settings.folders.passwords = {
-        path = "${account.home}/passwords";
+        path = "${account.home}/.passwords";
         devices = [];
       };
     };
