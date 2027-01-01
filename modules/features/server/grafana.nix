@@ -1,10 +1,12 @@
-{ ... }: {
+{ self, ... }: {
 
   flake.nixosModules.grafana = { config, lib, pkgs, ... }: let
     cfg = config.services.grafana;
     prometheus = config.services.prometheus;
     secretKey = "${cfg.dataDir}/secret_key";
   in {
+    imports = [ self.nixosModules.prometheus ];
+
     services.grafana = {
       enable = true;
 

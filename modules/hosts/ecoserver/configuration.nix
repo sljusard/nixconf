@@ -79,7 +79,6 @@
       vaultwarden
       firefox-syncserver
       node-exporter
-      prometheus
       grafana
 
       # Host specific modules
