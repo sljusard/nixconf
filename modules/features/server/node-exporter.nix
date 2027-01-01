@@ -1,6 +1,8 @@
-{ ... }: {
+{ self, ... }: {
 
   flake.nixosModules.node-exporter = { lib, ... }: {
+    imports = [ self.nixosModules.network-accounting ];
+
     services.prometheus.exporters.node = {
       enable = true;
       listenAddress = lib.mkDefault "127.0.0.1";
