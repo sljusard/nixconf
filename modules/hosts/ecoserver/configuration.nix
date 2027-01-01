@@ -78,6 +78,7 @@
       restic-server
       vaultwarden
       firefox-syncserver
+      node-exporter
 
       # Host specific modules
       ecoserverHardware
@@ -181,19 +182,6 @@
         analytics.reporting_enabled = false;
         security.secret_key = "SW2YcwTIb9zpOOhoPsMm"; # Temp key, test purposes only
       };
-    };
-    
-    services.prometheus.exporters.node = {
-      enable = true;
-      port = 9000;
-
-      enabledCollectors = [
-        "ethtool"
-        "softirqs"
-        "systemd"
-        "tcpstat"
-        "wifi"
-      ];
     };
 
     # ===================== #
