@@ -2,6 +2,9 @@
 
   flake.nixosModules.continuwuity = { config, lib, ... }: {
     imports = with self.nixosModules; [ caddy restic-backup ];
+
+    systemd.services.continuwuity.serviceConfig.IPAccounting = true;
+
     services.matrix-continuwuity.enable = true;
     services.matrix-continuwuity.settings = {
       global = {

@@ -9,6 +9,8 @@
       group = "media";
     };
 
+    systemd.services.jellyfin.serviceConfig.IPAccounting = true;
+
   };
 
 }

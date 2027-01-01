@@ -34,6 +34,7 @@
       livekitUrl = "wss://livekit.econadzor.org";
       inherit keyFile;
     };
+    systemd.services.livekit.serviceConfig.IPAccounting = true;
     systemd.services.lk-jwt-service.environment.LIVEKIT_FULL_ACCESS_HOMESERVERS = "econadzor.org";
 
     services.caddy.virtualHosts."livekit.econadzor.org".extraConfig = ''

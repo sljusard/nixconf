@@ -6,6 +6,8 @@
   in {
     imports = with self.nixosModules; [ caddy postgres ];
 
+    systemd.services.firefox-syncserver.serviceConfig.IPAccounting = true;
+
     services.firefox-syncserver = {
       enable = true;
       secrets = "/var/lib/firefox-syncserver/.env";

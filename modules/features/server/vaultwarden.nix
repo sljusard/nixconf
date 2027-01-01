@@ -21,6 +21,8 @@
       };
     };
 
+    systemd.services.vaultwarden.serviceConfig.IPAccounting = true;
+
     # Backup
     backups.restic.vaultwarden = {
       paths = [ cfg.backupDir ] ++ cfg.environmentFile;

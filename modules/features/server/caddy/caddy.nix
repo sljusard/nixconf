@@ -24,6 +24,8 @@
         "d ${ingress} 2750 ${caddy.user} ${config.services.haproxy.group} -"
       ];
 
+      systemd.services.caddy.serviceConfig.IPAccounting = true;
+
       systemd.services.haproxy = {
         after = [ "caddy.service" ];
         reloadTriggers = [ config.environment.etc."haproxy.cfg".source ];

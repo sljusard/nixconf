@@ -1,6 +1,8 @@
 { ... }: {
 
   flake.nixosModules.ecoserverSyncthing = { ... }: {
+    systemd.services.syncthing.serviceConfig.IPAccounting = true;
+
     services.syncthing = {
       enable = true;
       openDefaultPorts = false; # Defaults: TCP/22000, UDP/22000, UDP/21027

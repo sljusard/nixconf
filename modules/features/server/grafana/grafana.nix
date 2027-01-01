@@ -53,6 +53,7 @@
       };
     };
 
+    systemd.services.grafana.serviceConfig.IPAccounting = true;
     systemd.services.grafana.preStart = lib.mkAfter ''
       key=${lib.escapeShellArg secretKey}
       if [ ! -e "$key" ]; then

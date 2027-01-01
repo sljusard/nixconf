@@ -33,9 +33,11 @@
     systemd.services.immich-server = {
       environment.TZ = "UTC";
       unitConfig.RequiresMountsFor = "${cfg.mediaLocation}/library";
+      serviceConfig.IPAccounting = true;
       serviceConfig.SupplementaryGroups = [ "nas" ];
       serviceConfig.ReadOnlyPaths = [ "/mnt/warehouse/temp/Photography" ];
     };
+    systemd.services.immich-machine-learning.serviceConfig.IPAccounting = true;
 
     # ===============
     # === BACKUPS ===
