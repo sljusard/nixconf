@@ -13,6 +13,11 @@
         "tcpstat"
         "wifi"
       ];
+
+      # Keep container and loopback traffic out of the host bandwidth graph
+      extraFlags = [
+        "--collector.netdev.device-exclude=^(veth.*|br-.*|docker.*|podman.*|lo)$"
+      ];
     };
   };
 
