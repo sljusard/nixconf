@@ -1,14 +1,10 @@
 { ... }: {
   flake.nixosModules.voxtype = { pkgs, ... }: let
     voxtype = pkgs.voxtype-vulkan;
-    model = pkgs.fetchurl {
-      url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo.bin";
-      sha256 = "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69";
-    };
     configFile = (pkgs.formats.toml {}).generate "voxtype.toml" {
       hotkey.enabled = false;
       whisper = {
-        model = "${model}";
+        model = "large-v3-turbo";
         language = "en";
       };
       audio.feedback = {
@@ -28,8 +24,10 @@
       description = "Voxtype voice dictation";
       wantedBy = [ "graphical-session.target" ];
       partOf = [ "graphical-session.target" ];
-      path = with pkgs; [ wtype wl-clipboard libnotify ];
+      path = with pkgs; [ curl wtype wl-clipboard libnotify ];
       serviceConfig = {
+        ExecStartPre = "${voxtype}/bin/voxtype --config ${configFile} setup --download --quiet";
+        TimeoutStartSec = "30min";
         ExecStart = "${voxtype}/bin/voxtype --config ${configFile} daemon";
         Restart = "on-failure";
         RestartSec = 5;
