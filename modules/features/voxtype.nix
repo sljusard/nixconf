@@ -11,6 +11,7 @@
       };
       audio.pause_media = true;
       audio.external_trigger_silence_timeout_secs = 4.0;
+      audio.external_trigger_speech_threshold_dbfs = -30.0;
       audio.feedback = {
         enabled = true;
         theme = "subtle";
