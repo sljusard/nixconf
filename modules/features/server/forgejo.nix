@@ -70,6 +70,8 @@
       '')
     ];
 
+    systemd.services.forgejo.serviceConfig.IPAccounting = true;
+
     networking.firewall.allowedTCPPorts = [ sshPort ];
 
     services.caddy.virtualHosts.${domain}.extraConfig = ''
