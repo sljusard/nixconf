@@ -26,6 +26,7 @@
       };
       output = {
         mode = "type";
+        append_text = " ";
         fallback_to_clipboard = true;
         auto_submit = false;
       };
