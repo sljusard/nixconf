@@ -1,6 +1,10 @@
 { inputs, ... }:
 
-{
+let
+  nixpkgsConfig = {
+    allowUnfree = true;
+  };
+in {
   imports = [
     inputs.flake-parts.flakeModules.modules
   ];
@@ -13,11 +17,16 @@
       "aarch64-darwin"
     ];
 
-    # Allow unfree packages in wrapped packages
+    _module.args.mkHost = modules: inputs.nixpkgs.lib.nixosSystem {
+      modules = [
+        { nixpkgs.config = nixpkgsConfig; }
+      ] ++ modules;
+    };
+
     perSystem = { system, ... }: {
       _module.args.pkgs = import inputs.nixpkgs {
         inherit system;
-        config.allowUnfree = true;
+        config = nixpkgsConfig;
       };
     };
   };

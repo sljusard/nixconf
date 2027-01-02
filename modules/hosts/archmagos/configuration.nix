@@ -100,8 +100,6 @@
     # === MODULES & PACKAGES === #
     # ========================== #
     
-    nixpkgs.config.allowUnfree = true;
-
     imports = with self.nixosModules; [
       gaming
       audio

@@ -1,9 +1,7 @@
-{ self, inputs, config, ... }: {
-  
-  flake.nixosConfigurations.praha-dev = inputs.nixpkgs.lib.nixosSystem {
-    modules = [ 
-      self.nixosModules.prahadevConfiguration
-    ];
-  };
+{ self, mkHost, ... }: {
+
+  flake.nixosConfigurations.praha-dev = mkHost [
+    self.nixosModules.prahadevConfiguration
+  ];
 
 }
