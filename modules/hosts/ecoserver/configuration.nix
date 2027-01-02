@@ -10,25 +10,9 @@
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = true;
 
-    nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  
     networking.hostName = "ecoserver";
 
     networking.networkmanager.enable = true;
-
-    # =================== # 
-    # === AUTOMATIONS === #
-    # =================== #
-
-    # Automatic upgrading
-    system.autoUpgrade.enable = false;
-    system.autoUpgrade.dates = "weekly";
-
-    # Automatic cleanup
-    nix.gc.automatic = true;
-    nix.gc.dates = "daily";
-    nix.gc.options = "--delete-older-than 7d";
-    nix.settings.auto-optimise-store = true;
 
     # ================ #
     # === KEYBOARD === #

@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ self, inputs, ... }:
 
 let
   nixpkgsConfig = {
@@ -20,6 +20,7 @@ in {
     _module.args.mkHost = modules: inputs.nixpkgs.lib.nixosSystem {
       modules = [
         { nixpkgs.config = nixpkgsConfig; }
+        self.nixosModules.defaults
       ] ++ modules;
     };
 

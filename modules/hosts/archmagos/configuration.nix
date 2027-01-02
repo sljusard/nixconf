@@ -21,8 +21,6 @@
 
     boot.kernelPackages = pkgs.linuxPackages_latest;
 
-    nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
     security.sudo.extraConfig = ''
       Defaults timestamp_timeout=60
     '';
@@ -32,20 +30,6 @@
     networking.wireless.enable = true;
 
     hardware.bluetooth.enable = true;
-
-    # =================== #
-    # === AUTOMATIONS === #
-    # =================== #
-
-    # Automatic upgrading
-    system.autoUpgrade.enable = false;
-    system.autoUpgrade.dates = "weekly";
-
-    # Automatic cleanup
-    nix.gc.automatic = true;
-    nix.gc.dates = "daily";
-    nix.gc.options = "--delete-older-than 7d";
-    nix.settings.auto-optimise-store = true;
 
     # ================ #
     # === HARDWARE === #

@@ -13,27 +13,11 @@
 
     boot.kernelPackages = pkgs.linuxPackages;
 
-    nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
     networking.hostName = "lexmechanic";
     networking.networkmanager.enable = true;
     networking.wireless.enable = true;
 
     hardware.bluetooth.enable = true;
-
-    # =================== #
-    # === AUTOMATIONS === #
-    # =================== #
-
-    # Automatic upgrading
-    system.autoUpgrade.enable = false;
-    system.autoUpgrade.dates = "weekly";
-
-    # Automatic cleanup
-    nix.gc.automatic = true;
-    nix.gc.dates = "daily";
-    nix.gc.options = "--delete-older-than 7d";
-    nix.settings.auto-optimise-store = true;
 
     # ================ #
     # === HARDWARE === #
