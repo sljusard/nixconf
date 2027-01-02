@@ -15,7 +15,9 @@
           archmagos, lexmechanic, ecoserver.
         '';
       };
-      audio.pause_media = true;
+      audio.duck_media = true;
+      audio.duck_media_volume_percent = 15;
+      audio.duck_media_fade_ms = 150;
       audio.external_trigger_silence_timeout_secs = 4.0;
       audio.external_trigger_speech_threshold_dbfs = -30.0;
       audio.feedback = {
@@ -35,7 +37,7 @@
       description = "Voxtype voice dictation";
       wantedBy = [ "graphical-session.target" ];
       partOf = [ "graphical-session.target" ];
-      path = with pkgs; [ curl wtype wl-clipboard libnotify ];
+      path = with pkgs; [ curl wtype wl-clipboard libnotify pulseaudio ];
       serviceConfig = {
         ExecStartPre = "${voxtype}/bin/voxtype --config ${configFile} setup --download --quiet";
         TimeoutStartSec = "30min";
